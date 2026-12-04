@@ -182,6 +182,12 @@ export const skillCategoriesBase: SkillCategoryBase[] = [
 
 export const experienceBase: ExperienceBase[] = [
   {
+    id: 5,
+    company: "Fiverr & Upwork",
+    location: "Remote",
+    type: "remote",
+  },
+  {
     id: 1,
     company: "Neuralogic",
     location: "US",
@@ -206,12 +212,6 @@ export const experienceBase: ExperienceBase[] = [
     companyUrl: "https://www.linkedin.com/company/seven-koncepts",
     location: "Rawalpindi, PK",
     type: "onsite",
-  },
-  {
-    id: 5,
-    company: "Freelance Full-Stack Engineer",
-    location: "Remote",
-    type: "remote",
   },
   {
     id: 6,

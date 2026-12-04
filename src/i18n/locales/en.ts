@@ -211,8 +211,8 @@ export const en: Dictionary = {
         ],
       },
       5: {
-        role: "Full-Stack & AI Engineer",
-        duration: "2022 - Present",
+        role: "Full-Stack Developer",
+        duration: "2022 - 2024",
         bullets: [
           "Delivered SaaS platforms, dashboards, e-commerce, and marketing sites for clients across construction, insurance, marketing, and AI.",
           "Deploy client apps on AWS EC2 with S3 asset storage and RDS databases, using GitHub Actions, Docker, and blue-green deployment.",

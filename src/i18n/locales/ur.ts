@@ -212,8 +212,8 @@ export const ur: Dictionary = {
         ],
       },
       5: {
-        role: "فل اسٹیک اور AI انجینئر",
-        duration: "2022 - موجودہ",
+        role: "فل اسٹیک ڈویلپر",
+        duration: "2022 - 2024",
         bullets: [
           "Construction، insurance، marketing، اور AI clients کے لیے SaaS platforms، dashboards، e-commerce، اور marketing sites deliver کیں۔",
           "Client apps AWS EC2 پر deploy کیں S3 storage اور RDS databases کے ساتھ، GitHub Actions، Docker، اور blue-green deployment کے ساتھ۔",
