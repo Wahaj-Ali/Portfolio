@@ -182,12 +182,6 @@ export const skillCategoriesBase: SkillCategoryBase[] = [
 
 export const experienceBase: ExperienceBase[] = [
   {
-    id: 5,
-    company: "Fiverr & Upwork",
-    location: "Remote",
-    type: "remote",
-  },
-  {
     id: 1,
     company: "Neuralogic",
     location: "US",
@@ -218,6 +212,12 @@ export const experienceBase: ExperienceBase[] = [
     company: "Apex Games",
     companyUrl: "https://www.linkedin.com/company/apexvideogames/",
     location: "St Paul, Minnesota, US",
+    type: "remote",
+  },
+  {
+    id: 5,
+    company: "Fiverr & Upwork",
+    location: "Remote",
     type: "remote",
   },
 ];

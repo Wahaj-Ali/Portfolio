@@ -2095,16 +2095,17 @@ html[dir="rtl"] .text-end-on-rtl {
   }
 }
 
-/* Stacking: whole cards pin, each a title strip lower than the last. Cards keep their natural height;
-   a card taller than the space left pins only once its bottom reaches the viewport (top = 100svh − --h). */
+/* Stacking: whole cards pin, each a title strip lower than the last. Journey.tsx measures the cards and
+   sets --top per card (slot, or higher for a too-tall middle card; the last card always uses its slot)
+   and --hold on the stack. The calc() values are the pre-measurement fallback. */
 @media (min-width: 1024px) and (min-height: 560px) {
   /* Hold zone: once the last card lands, the full stack stays pinned for this much scrolling
-     before the section releases and the next one scrolls in. Replaces the section's bottom padding. */
-  /* In-flow spacer (sticky is bounded by the content box, so padding wouldn't extend the hold). */
+     before the section releases and the next one scrolls in. Replaces the section's bottom padding.
+     In-flow spacer (sticky is bounded by the content box, so padding wouldn't extend the hold). */
   .xp-stack::after {
     content: "";
     display: block;
-    height: 45svh;
+    height: var(--hold, 45svh);
   }
 
   #experience {
@@ -2113,7 +2114,7 @@ html[dir="rtl"] .text-end-on-rtl {
 
   .xp-card {
     position: sticky;
-    top: min(calc(var(--xp-base) + var(--i, 0) * var(--xp-head)), calc(100svh - var(--h, 0px)));
+    top: var(--top, calc(var(--xp-base) + var(--i, 0) * var(--xp-head)));
   }
 
   .xp-copy__head {
