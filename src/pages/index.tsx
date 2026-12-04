@@ -1,5 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import Manifesto from "@/components/Manifesto";
+import TrustPanel from "@/components/TrustPanel";
 import Projects from "@/components/Projects";
 import About from "@/components/About";
 import Journey from "@/components/Journey";
@@ -20,6 +22,8 @@ export default function Home() {
         <Navbar />
         <main id="main-content" tabIndex={-1}>
           <Hero />
+          <Manifesto />
+          <TrustPanel />
           <Projects />
           <About />
           <Journey />

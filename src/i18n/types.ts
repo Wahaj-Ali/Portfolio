@@ -60,6 +60,21 @@ export interface Dictionary {
     stats: StatItem[];
     imageAlt: string;
   };
+  heroPanel: {
+    home: string;
+    est: string;
+    scrollDown: string;
+    liveInDetails: string;
+    availableTitle: string;
+    availableSub: string;
+    latestWork: string;
+    feed: string;
+    badge: string;
+    sublineMain: string;
+    sublineMuted: string;
+    trustTitle: string[];
+    trustBody: string;
+  };
   projects: {
     label: string;
     title: string;
@@ -84,6 +99,9 @@ export interface Dictionary {
     highlightP2: string;
     highlightP3: string;
     focusAreas: string[];
+    approachTop: string;
+    approachBottom: string;
+    pillars: string[];
   };
   journey: {
     label: string;
