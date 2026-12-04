@@ -1,9 +1,13 @@
 import React, { useRef, useMemo } from "react";
 import { useGSAP } from "@gsap/react";
 import { getFocusAreas } from "@/data/portfolioData";
-import { registerGsap, revealUp } from "@/lib/animations";
+import { gsap, registerGsap, prefersReducedMotion } from "@/lib/animations";
 import { useTranslation } from "@/i18n/useTranslation";
 import Approach from "@/components/Approach";
+
+/* Which pillar of the approach diagram (acquire / automate / convert) each focus area serves,
+   by position in about.focusAreas. */
+const PILLAR_OF_FOCUS = [0, 2, 1, 1, 2, 2, 1, 1];
 
 const About: React.FC = () => {
   const { t, locale } = useTranslation();
@@ -11,13 +15,28 @@ const About: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
 
+  const proof = [t.about.highlightP1, t.about.highlightP2, t.about.highlightP3];
+
   useGSAP(
     () => {
       registerGsap();
-      revealUp(bodyRef.current?.querySelectorAll(".about-block") || [], bodyRef.current, {
-        y: 36,
-        stagger: 0.12,
-      });
+      const body = bodyRef.current;
+      if (!body || prefersReducedMotion()) return;
+
+      const intro = body.querySelectorAll(".ab-build__intro > *");
+      const rows = body.querySelectorAll(".ab-index li");
+      const proofHead = body.querySelectorAll(".ab-proof__head");
+      const cards = body.querySelectorAll(".ab-proof__card");
+
+      gsap
+        .timeline({ scrollTrigger: { trigger: body.querySelector(".ab-build"), start: "top 78%", once: true } })
+        .from(intro, { opacity: 0, y: 22, duration: 0.8, stagger: 0.1, ease: "power3.out" }, 0)
+        .from(rows, { opacity: 0, y: 14, duration: 0.6, stagger: 0.06, ease: "power3.out" }, 0.15);
+
+      gsap
+        .timeline({ scrollTrigger: { trigger: body.querySelector(".ab-proof"), start: "top 80%", once: true } })
+        .from(proofHead, { opacity: 0, y: 16, duration: 0.7, ease: "power3.out" }, 0)
+        .from(cards, { opacity: 0, y: 26, duration: 0.9, stagger: 0.14, ease: "power3.out" }, 0.1);
     },
     { scope: sectionRef, dependencies: [locale], revertOnUpdate: true }
   );
@@ -31,30 +50,50 @@ const About: React.FC = () => {
       <div className="mx-auto max-w-7xl">
         <Approach />
 
-        <div ref={bodyRef} className="mt-24 flex max-w-5xl flex-col gap-14 lg:mt-32">
-          <p className="about-block opacity-0 m-0 max-w-3xl text-[var(--muted)] text-[var(--step-0)] leading-relaxed">
-            {t.about.paragraph2}
-          </p>
+        <div ref={bodyRef} className="ab-body">
+          {/* What I build: intro on the left, numbered index on the right */}
+          <div className="ab-build">
+            <div className="ab-build__intro">
+              <p className="label">{t.about.whatIDo}</p>
+              <p className="ab-build__text">{t.about.paragraph2}</p>
+              <ul className="ab-legend" aria-hidden>
+                {t.about.pillars.map((p, i) => (
+                  <li key={p} data-pillar={i}>
+                    <i />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="about-block opacity-0">
-            <p className="label mb-5">{t.about.whatIDo}</p>
-            <ul className="grid sm:grid-cols-2 gap-x-10 gap-y-3">
-              {focusAreas.map((item) => (
-                <li
-                  key={item}
-                  className="list-marker-start relative text-[var(--fg)] text-[var(--step-0)] before:content-[''] before:absolute before:top-[0.7em] before:w-2 before:h-px before:bg-[var(--accent)]"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <ol className="ab-index">
+              {focusAreas.map((item, i) => {
+                const pillar = PILLAR_OF_FOCUS[i] ?? 0;
+                return (
+                  <li key={item} data-pillar={pillar}>
+                    <span className="ab-index__num">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="ab-index__text">{item}</span>
+                    <span className="ab-index__tag">{t.about.pillars[pillar]}</span>
+                    <svg viewBox="0 0 12 12" className="ab-index__arrow" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
+                      <path d="M3 9 9 3M4 3h5v5" />
+                    </svg>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
 
-          <div className="about-block opacity-0 border border-[var(--line)] bg-[var(--bg)] p-6 md:p-8">
-            <p className="label mb-4 text-[var(--accent)]">{t.about.highlight}</p>
-            <p className="text-[var(--muted)] text-[var(--step-0)] leading-relaxed mb-3">{t.about.highlightP1}</p>
-            <p className="text-[var(--muted)] text-[var(--step-0)] leading-relaxed mb-3">{t.about.highlightP2}</p>
-            <p className="text-[var(--muted)] text-[var(--step-0)] leading-relaxed">{t.about.highlightP3}</p>
+          {/* Proof in production */}
+          <div className="ab-proof">
+            <p className="label ab-proof__head">{t.about.highlight}</p>
+            <div className="ab-proof__grid">
+              {proof.map((text, i) => (
+                <article key={i} className="ab-proof__card">
+                  <span className="ab-proof__num">{String(i + 1).padStart(2, "0")}</span>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </div>

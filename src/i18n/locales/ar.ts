@@ -212,8 +212,8 @@ export const ar: Dictionary = {
         ],
       },
       5: {
-        role: "مهندس Full-Stack والذكاء الاصطناعي",
-        duration: "2022 - حتى الآن",
+        role: "مطور Full-Stack",
+        duration: "2022 - 2024",
         bullets: [
           "سلمت منصات SaaS ولوحات وتجارة إلكترونية ومواقع تسويق لعملاء في البناء والتأمين والتسويق والذكاء الاصطناعي.",
           "أنشر تطبيقات العملاء على AWS EC2 مع تخزين S3 وقواعد RDS، باستخدام GitHub Actions وDocker ونشر blue-green.",

@@ -208,16 +208,16 @@ export const experienceBase: ExperienceBase[] = [
     type: "onsite",
   },
   {
-    id: 5,
-    company: "Freelance Full-Stack Engineer",
-    location: "Remote",
-    type: "remote",
-  },
-  {
     id: 6,
     company: "Apex Games",
     companyUrl: "https://www.linkedin.com/company/apexvideogames/",
     location: "St Paul, Minnesota, US",
+    type: "remote",
+  },
+  {
+    id: 5,
+    company: "Fiverr & Upwork",
+    location: "Remote",
     type: "remote",
   },
 ];

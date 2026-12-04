@@ -65,24 +65,36 @@ const Journey: React.FC = () => {
       const natural = cards.map((c) => c.offsetHeight);
 
       if (!window.matchMedia(STACK_MQ).matches) {
-        cards.forEach((c, i) => c.style.setProperty("--h", `${natural[i]}px`));
+        cards.forEach((c) => c.style.removeProperty("--top"));
+        stack.style.removeProperty("--hold");
         return;
       }
 
-      /* Every pinned card should end on the same bottom line B, so nothing peeks out under the stack
-         and the whole stack releases as one block. A card pins at its slot, or higher if it's too tall. */
       const rootStyle = getComputedStyle(document.documentElement);
       const base = parseFloat(rootStyle.getPropertyValue("--xp-base")) || 82;
       const head = parseFloat(rootStyle.getPropertyValue("--xp-head")) || 62;
       const vh = window.innerHeight;
+      const last = cards.length - 1;
       const slot = (i: number) => base + i * head;
-      const bottom = Math.max(...natural.map((h, i) => Math.min(slot(i) + h, vh)));
 
+      /* Where each card pins. A card that fits pins at its title-strip slot. A taller one pins higher
+         (bottom on the viewport edge) so its text is fully read before the next card covers it.
+         The LAST card always pins at its slot: nothing follows it, so anything below the fold
+         scrolls into view when the stack releases — and it never covers the strips above. */
+      const pinTop = natural.map((h, i) => (i === last || slot(i) + h <= vh ? slot(i) : vh - h));
+
+      /* Every card ends on the same bottom line B, so nothing peeks out under the stack
+         and the whole stack releases as one block. */
+      const bottom = Math.max(...natural.map((h, i) => pinTop[i] + h));
       cards.forEach((c, i) => {
-        const h = Math.max(natural[i], bottom - slot(i));
-        c.style.minHeight = `${h}px`;
-        c.style.setProperty("--h", `${h}px`);
+        c.style.minHeight = `${Math.max(natural[i], bottom - pinTop[i])}px`;
+        c.style.setProperty("--top", `${pinTop[i]}px`);
       });
+
+      /* Hold the finished stack briefly; shorten the hold by however much of the last card is still
+         below the fold, so there's no dead scrolling before its remaining text appears. */
+      const overflow = Math.max(0, bottom - vh);
+      stack.style.setProperty("--hold", `${Math.max(120, vh * 0.45 - overflow)}px`);
     };
 
     const schedule = () => {
