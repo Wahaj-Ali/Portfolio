@@ -78,6 +78,8 @@ export interface Dictionary {
   projects: {
     label: string;
     title: string;
+    titleTop: string;
+    titleBottom: string;
     professional: string;
     side: string;
     freelance: string;
@@ -106,6 +108,8 @@ export interface Dictionary {
   journey: {
     label: string;
     title: string;
+    titleTop: string;
+    titleBottom: string;
     subtitle: string;
     workTypes: {
       onsite: string;
@@ -117,6 +121,8 @@ export interface Dictionary {
   skills: {
     label: string;
     title: string;
+    titleTop: string;
+    titleBottom: string;
     subtitle: string;
     categories: Record<number, SkillCategoryTranslation>;
   };
@@ -130,6 +136,8 @@ export interface Dictionary {
   contact: {
     label: string;
     title: string;
+    titleTop: string;
+    titleBottom: string;
     subtitle: string;
     email: string;
     availability: string;

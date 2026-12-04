@@ -68,6 +68,8 @@ export const ar: Dictionary = {
   projects: {
     label: "أعمال مختارة",
     title: "مشاريع حديثة",
+    titleTop: "نظرة على",
+    titleBottom: "أحدث مشاريعي",
     professional: "احترافي",
     freelance: "عمل حر",
     side: "شخصي",
@@ -161,6 +163,8 @@ export const ar: Dictionary = {
   journey: {
     label: "الخبرة",
     title: "مسيرتي",
+    titleTop: "مسيرتي",
+    titleBottom: "المهنية",
     subtitle:
       "من مشاريع junior إلى منتجات full-stack بالذكاء الاصطناعي — أدوار شكلت طريقة إطلاق البرمجيات.",
     workTypes: {
@@ -231,6 +235,8 @@ export const ar: Dictionary = {
   skills: {
     label: "القدرات",
     title: "المهارات والأدوات",
+    titleTop: "مهاراتي",
+    titleBottom: "وأدواتي التقنية",
     subtitle:
       "تسليم شامل — frontend وbackend وبيانات وذكاء اصطناعي وسحابة وتكاملات تربط المنتجات.",
     categories: {
@@ -245,6 +251,8 @@ export const ar: Dictionary = {
   contact: {
     label: "تواصل",
     title: "لديك مشروع؟ لنتحدث.",
+    titleTop: "لديك مشروع؟",
+    titleBottom: "لنتحدث.",
     subtitle:
       "تدير وكالة أو startup أو عملاً نامياً؟ أخبرني أين تتوقف الـ leads أو تتعثر العمليات — سأساعدك على النمو عبر AI Growth Engine مخصص.",
     email: "البريد",

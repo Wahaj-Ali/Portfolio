@@ -68,6 +68,8 @@ export const en: Dictionary = {
   projects: {
     label: "Selected work",
     title: "Recent projects",
+    titleTop: "A Look at My",
+    titleBottom: "Recent Projects",
     professional: "Professional",
     freelance: "Freelance",
     side: "Side",
@@ -161,6 +163,8 @@ export const en: Dictionary = {
   journey: {
     label: "Experience",
     title: "My journey",
+    titleTop: "My Professional",
+    titleBottom: "Journey",
     subtitle: "From junior builds to full-stack AI products — roles that shaped how I ship software.",
     workTypes: {
       onsite: "Onsite",
@@ -230,6 +234,8 @@ export const en: Dictionary = {
   skills: {
     label: "Capabilities",
     title: "Skills & tools",
+    titleTop: "My Technical",
+    titleBottom: "Skills & Tools",
     subtitle:
       "End-to-end delivery — frontend, backend, data, AI, cloud, and the integrations that tie products together.",
     categories: {
@@ -244,6 +250,8 @@ export const en: Dictionary = {
   contact: {
     label: "Contact",
     title: "Have a project? Let's talk.",
+    titleTop: "Have a Project?",
+    titleBottom: "Let's Talk.",
     subtitle:
       "Running an agency, startup, or growing business? Tell me where leads stall or ops drag — I'll help you scale with a custom AI Growth Engine.",
     email: "Email",

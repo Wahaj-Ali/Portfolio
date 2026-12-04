@@ -68,6 +68,8 @@ export const ur: Dictionary = {
   projects: {
     label: "منتخب کام",
     title: "حالیہ پروجیکٹس",
+    titleTop: "ایک نظر میرے",
+    titleBottom: "حالیہ پروجیکٹس",
     professional: "پیشہ ورانہ",
     freelance: "فری لانس",
     side: "ذاتی",
@@ -161,6 +163,8 @@ export const ur: Dictionary = {
   journey: {
     label: "تجربہ",
     title: "میرا سفر",
+    titleTop: "میرا پیشہ ورانہ",
+    titleBottom: "سفر",
     subtitle:
       "Junior builds سے full-stack AI products تک — وہ roles جنہوں نے software ship کرنے کا طریقہ سکھایا۔",
     workTypes: {
@@ -231,6 +235,8 @@ export const ur: Dictionary = {
   skills: {
     label: "صلاحیتیں",
     title: "Skills اور tools",
+    titleTop: "میری تکنیکی",
+    titleBottom: "مہارتیں اور ٹولز",
     subtitle:
       "End-to-end delivery — frontend، backend، data، AI، cloud، اور integrations جو products کو جوڑتے ہیں۔",
     categories: {
@@ -245,6 +251,8 @@ export const ur: Dictionary = {
   contact: {
     label: "رابطہ",
     title: "پروجیکٹ ہے؟ بات کرتے ہیں۔",
+    titleTop: "کوئی پروجیکٹ ہے؟",
+    titleBottom: "آئیں بات کریں۔",
     subtitle:
       "Agency، startup، یا growing business چلاتے ہیں؟ بتائیں leads کہاں رک جاتی ہیں یا ops کہاں بھاری ہے — custom AI Growth Engine سے scale کرنے میں مدد کروں گا۔",
     email: "ای میل",

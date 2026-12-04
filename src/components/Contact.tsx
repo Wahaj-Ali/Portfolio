@@ -1,7 +1,8 @@
 import React, { useRef, useState } from "react";
 import { Calendar } from "lucide-react";
 import { useGSAP } from "@gsap/react";
-import { registerGsap, splitLinesReveal, revertSplitText, revealUp } from "@/lib/animations";
+import { registerGsap, revealUp } from "@/lib/animations";
+import SectionHeading from "@/components/SectionHeading";
 import { useTranslation } from "@/i18n/useTranslation";
 import { FORMSPREE_ENDPOINT, getCalendlyUrl } from "@/lib/site";
 
@@ -11,27 +12,15 @@ const Contact: React.FC = () => {
   const { t, locale } = useTranslation();
   const calendlyUrl = getCalendlyUrl();
   const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<FormStatus>("idle");
 
   useGSAP(
     () => {
       registerGsap();
-      let cancelled = false;
-
-      document.fonts.ready.then(() => {
-        if (cancelled) return;
-        splitLinesReveal(titleRef.current);
-      });
       revealUp(contentRef.current, sectionRef.current, { y: 40 });
-
-      return () => {
-        cancelled = true;
-        revertSplitText(titleRef.current);
-      };
     },
-    { scope: sectionRef, dependencies: [locale, t.contact.title], revertOnUpdate: true }
+    { scope: sectionRef, dependencies: [locale], revertOnUpdate: true }
   );
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -61,10 +50,7 @@ const Contact: React.FC = () => {
 
   return (
     <section ref={sectionRef} id="contact" className="section-pad border-t border-[var(--line-soft)]">
-      <p className="label mb-4">{t.contact.label}</p>
-      <h2 key={locale} ref={titleRef} className="headline text-[var(--fg)] mb-6 max-w-[18ch]">
-        {t.contact.title}
-      </h2>
+      <SectionHeading label={t.contact.label} top={t.contact.titleTop} bottom={t.contact.titleBottom} className="mb-8" />
       <p className="body-lg mb-14">{t.contact.subtitle}</p>
 
       <div ref={contentRef} className="grid grid-cols-1 lg:grid-cols-12 gap-12 opacity-0">

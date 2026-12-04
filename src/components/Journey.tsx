@@ -4,13 +4,11 @@ import { getExperienceItems, type ExperienceItem } from "@/data/portfolioData";
 import {
   gsap,
   registerGsap,
-  revertSplitText,
-  splitLinesReveal,
   ScrollTrigger,
-  REPLAY,
   prefersReducedMotion,
 } from "@/lib/animations";
 import { useTranslation } from "@/i18n/useTranslation";
+import SectionHeading from "@/components/SectionHeading";
 
 function Terminal({ exp, typeLabel }: { exp: ExperienceItem; typeLabel: string }) {
   const isCurrent = /present|actual|حتى|تاحال|موجود/i.test(exp.duration);
@@ -48,7 +46,6 @@ const Journey: React.FC = () => {
   const { t, locale } = useTranslation();
   const items = useMemo(() => getExperienceItems(locale), [locale]);
   const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const stackRef = useRef<HTMLDivElement>(null);
 
   const workType = (type: string) => (t.journey.workTypes as Record<string, string>)[type] ?? type;
@@ -107,16 +104,6 @@ const Journey: React.FC = () => {
   useGSAP(
     () => {
       registerGsap();
-      let cancelled = false;
-
-      document.fonts.ready.then(() => {
-        if (cancelled) return;
-        splitLinesReveal(titleRef.current, {
-          duration: 1.15,
-          stagger: 0.08,
-          scrollTrigger: { trigger: titleRef.current || undefined, start: "top 88%", ...REPLAY },
-        });
-      });
 
       if (!prefersReducedMotion()) {
         gsap.utils.toArray<HTMLElement>(".xp-card", stackRef.current).forEach((card) => {
@@ -135,21 +122,13 @@ const Journey: React.FC = () => {
           });
         });
       }
-
-      return () => {
-        cancelled = true;
-        revertSplitText(titleRef.current);
-      };
     },
-    { scope: sectionRef, dependencies: [locale, t.journey.title, items.length], revertOnUpdate: true }
+    { scope: sectionRef, dependencies: [locale, items.length], revertOnUpdate: true }
   );
 
   return (
     <section ref={sectionRef} id="experience" className="section-pad border-t border-[var(--line-soft)]">
-      <p className="label mb-4">{t.journey.label}</p>
-      <h2 key={locale} ref={titleRef} className="headline text-[var(--fg)] mb-6 max-w-[12ch]">
-        {t.journey.title}
-      </h2>
+      <SectionHeading label={t.journey.label} top={t.journey.titleTop} bottom={t.journey.titleBottom} className="mb-8" />
       <p className="body-lg mb-14 md:mb-20">{t.journey.subtitle}</p>
 
       <div ref={stackRef} className="xp-stack" style={{ "--n": items.length } as React.CSSProperties}>

@@ -68,6 +68,8 @@ export const es: Dictionary = {
   projects: {
     label: "Trabajo seleccionado",
     title: "Proyectos recientes",
+    titleTop: "Un Vistazo a Mis",
+    titleBottom: "Proyectos Recientes",
     professional: "Profesional",
     freelance: "Freelance",
     side: "Personal",
@@ -161,6 +163,8 @@ export const es: Dictionary = {
   journey: {
     label: "Experiencia",
     title: "Mi trayectoria",
+    titleTop: "Mi Trayectoria",
+    titleBottom: "Profesional",
     subtitle:
       "Desde desarrollos junior hasta productos full-stack con IA — roles que definieron cómo entrego software.",
     workTypes: {
@@ -231,6 +235,8 @@ export const es: Dictionary = {
   skills: {
     label: "Capacidades",
     title: "Habilidades y herramientas",
+    titleTop: "Mis Habilidades",
+    titleBottom: "y Herramientas",
     subtitle:
       "Entrega de extremo a extremo — frontend, backend, datos, IA, nube e integraciones que conectan productos.",
     categories: {
@@ -245,6 +251,8 @@ export const es: Dictionary = {
   contact: {
     label: "Contacto",
     title: "¿Tienes un proyecto? Hablemos.",
+    titleTop: "¿Tienes un Proyecto?",
+    titleBottom: "Hablemos.",
     subtitle:
       "¿Diriges una agencia, startup o empresa en crecimiento? Cuéntame dónde se estancan los leads o se atascan las ops — te ayudo a escalar con un AI Growth Engine a medida.",
     email: "Correo",

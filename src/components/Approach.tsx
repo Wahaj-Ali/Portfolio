@@ -5,6 +5,7 @@ import { CustomEase } from "gsap/CustomEase";
 import { gsap, registerGsap, prefersReducedMotion } from "@/lib/animations";
 import { useTranslation } from "@/i18n/useTranslation";
 import { NAV_BAR_HEIGHT } from "@/lib/site";
+import SectionHeading from "@/components/SectionHeading";
 
 /* Glitch blocks around the portrait: x%, y%, width px, height px. */
 const GLITCH: [number, number, number, number][] = [
@@ -49,9 +50,7 @@ const Approach: React.FC = () => {
         scrollTrigger: { trigger: root, start: "top bottom-=60", once: true },
       });
 
-      tl.from(q("[data-ap='line']"), { opacity: 0, y: 20, duration: 0.7, stagger: 0.1 }, 0)
-        .from(q("[data-ap='plus']"), { opacity: 0, scale: 0.8, duration: 0.7 }, 0.25)
-        .from(q("[data-ap='portrait']"), { opacity: 0, y: 24, duration: 0.8 }, 0.2)
+      tl.from(q("[data-ap='portrait']"), { opacity: 0, y: 24, duration: 0.8 }, 0.2)
         .fromTo(q("[data-ap='glitch']"), { scale: 0 }, { scale: 1, duration: 0.35, stagger: 0.05 }, 0.5)
         .fromTo(
           q("[data-ap='glitch']"),
@@ -75,33 +74,27 @@ const Approach: React.FC = () => {
     window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - NAV_BAR_HEIGHT, behavior: "smooth" });
   };
 
-  const titleStyle: React.CSSProperties = { fontSize: "clamp(2rem, 3.4vw, 2.6rem)" };
 
   return (
     <div ref={rootRef} className="approach">
-      <p className="label mb-6">{t.about.label}</p>
-
-      <div className="mb-20 flex items-start gap-4">
-        <h2 className="m-0 font-light leading-[1.18] tracking-[-0.01em]" style={titleStyle}>
-          <span data-ap="line" className="block text-[var(--muted)]">
-            {t.about.approachTop}
-          </span>
-          <span data-ap="line" className="block text-[var(--fg)]">
-            {t.about.approachBottom}
-          </span>
-        </h2>
-        <a
-          data-ap="plus"
-          href="#contact"
-          onClick={toContact}
-          aria-label={t.hero.getInTouch}
-          className="mt-2 grid h-7 w-7 shrink-0 place-items-center border border-white/20 text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-amber)]"
-        >
-          <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
-            <path d="M6 1v10M1 6h10" />
-          </svg>
-        </a>
-      </div>
+      <SectionHeading
+        label={t.about.label}
+        top={t.about.approachTop}
+        bottom={t.about.approachBottom}
+        className="mb-20"
+        aside={
+          <a
+            href="#contact"
+            onClick={toContact}
+            aria-label={t.hero.getInTouch}
+            className="grid h-7 w-7 place-items-center border border-white/20 text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-amber)]"
+          >
+            <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
+              <path d="M6 1v10M1 6h10" />
+            </svg>
+          </a>
+        }
+      />
 
       <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-10">
         <div className="flex min-w-0 flex-1 flex-col gap-8 sm:flex-row sm:items-start sm:gap-10">

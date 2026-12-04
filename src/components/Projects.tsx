@@ -7,7 +7,8 @@ import {
   getSideProjects,
   type Project,
 } from "@/data/portfolioData";
-import { gsap, revealUp, splitLinesReveal, registerGsap, revertSplitText, shouldReduceAnimation, REPLAY } from "@/lib/animations";
+import { gsap, revealUp, registerGsap, shouldReduceAnimation, REPLAY } from "@/lib/animations";
+import SectionHeading from "@/components/SectionHeading";
 import { GithubIcon } from "@/components/Icons";
 import { useTranslation } from "@/i18n/useTranslation";
 
@@ -18,7 +19,6 @@ const CATEGORIES: ProjectCategory[] = ["professional", "freelance", "side"];
 const Projects: React.FC = () => {
   const { t, locale } = useTranslation();
   const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const [category, setCategory] = useState<ProjectCategory>("professional");
 
@@ -33,24 +33,6 @@ const Projects: React.FC = () => {
     if (category === "freelance") return getFreelanceProjects(locale);
     return getSideProjects(locale);
   }, [category, locale]);
-
-  useGSAP(
-    () => {
-      registerGsap();
-      let cancelled = false;
-
-      document.fonts.ready.then(() => {
-        if (cancelled) return;
-        splitLinesReveal(titleRef.current);
-      });
-
-      return () => {
-        cancelled = true;
-        revertSplitText(titleRef.current);
-      };
-    },
-    { scope: sectionRef, dependencies: [locale, t.projects.title], revertOnUpdate: true }
-  );
 
   useGSAP(
     () => {
@@ -91,12 +73,7 @@ const Projects: React.FC = () => {
   return (
     <section ref={sectionRef} id="projects-sec" className="section-pad border-t border-[var(--line-soft)]">
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14">
-        <div>
-          <p className="label mb-4">{t.projects.label}</p>
-          <h2 key={locale} ref={titleRef} className="headline text-[var(--fg)]">
-            {t.projects.title}
-          </h2>
-        </div>
+        <SectionHeading label={t.projects.label} top={t.projects.titleTop} bottom={t.projects.titleBottom} />
 
         <div className="flex flex-wrap gap-2">
           {CATEGORIES.map((key) => (
