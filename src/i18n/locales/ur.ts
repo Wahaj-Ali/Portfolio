@@ -50,9 +50,26 @@ export const ur: Dictionary = {
     ],
     imageAlt: "وہاج علی",
   },
+  heroPanel: {
+    home: "ہوم",
+    est: "آغاز",
+    scrollDown: "نیچے اسکرول کریں",
+    liveInDetails: "تفصیل میں مہارت",
+    availableTitle: "میں دستیاب ہوں",
+    availableSub: "نئے پروجیکٹس کے لیے",
+    latestWork: "تازہ ترین کام",
+    feed: "منتخب کام",
+    badge: "فل اسٹیک اور AI انجینئر",
+    sublineMain: "فل اسٹیک انجینئرنگ اور AI آٹومیشن، حکمتِ عملی سے لانچ تک۔",
+    sublineMuted: "بڑھتے ہوئے کاروبار کے لیے۔",
+    trustTitle: ["اعتماد", "کاروباروں کا", "جو", "5+ ممالک میں ہیں"],
+    trustBody: "ایجنسیاں، اسٹارٹ اپس اور بڑھتی ٹیمیں ایسے پروڈکشن سسٹمز کے لیے مجھ پر بھروسہ کرتی ہیں جو کلائنٹس لاتے ہیں اور آپریشنز خودکار کرتے ہیں۔",
+  },
   projects: {
     label: "منتخب کام",
     title: "حالیہ پروجیکٹس",
+    titleTop: "ایک نظر میرے",
+    titleBottom: "حالیہ پروجیکٹس",
     professional: "پیشہ ورانہ",
     freelance: "فری لانس",
     side: "ذاتی",
@@ -139,10 +156,15 @@ export const ur: Dictionary = {
       "Ops dashboards (leads, orders, ads)",
       "Webhook-driven event pipelines",
     ],
+    approachTop: "میرا مکمل",
+    approachBottom: "گروتھ اپروچ",
+    pillars: ["حصول", "آٹومیشن", "کنورژن"],
   },
   journey: {
     label: "تجربہ",
     title: "میرا سفر",
+    titleTop: "میرا پیشہ ورانہ",
+    titleBottom: "سفر",
     subtitle:
       "Junior builds سے full-stack AI products تک — وہ roles جنہوں نے software ship کرنے کا طریقہ سکھایا۔",
     workTypes: {
@@ -213,6 +235,8 @@ export const ur: Dictionary = {
   skills: {
     label: "صلاحیتیں",
     title: "Skills اور tools",
+    titleTop: "میری تکنیکی",
+    titleBottom: "مہارتیں اور ٹولز",
     subtitle:
       "End-to-end delivery — frontend، backend، data، AI، cloud، اور integrations جو products کو جوڑتے ہیں۔",
     categories: {
@@ -227,6 +251,8 @@ export const ur: Dictionary = {
   contact: {
     label: "رابطہ",
     title: "پروجیکٹ ہے؟ بات کرتے ہیں۔",
+    titleTop: "کوئی پروجیکٹ ہے؟",
+    titleBottom: "آئیں بات کریں۔",
     subtitle:
       "Agency، startup، یا growing business چلاتے ہیں؟ بتائیں leads کہاں رک جاتی ہیں یا ops کہاں بھاری ہے — custom AI Growth Engine سے scale کرنے میں مدد کروں گا۔",
     email: "ای میل",

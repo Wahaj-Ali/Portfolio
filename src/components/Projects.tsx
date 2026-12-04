@@ -1,4 +1,4 @@
-import React, { useRef, useState, useMemo } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import {
@@ -7,7 +7,8 @@ import {
   getSideProjects,
   type Project,
 } from "@/data/portfolioData";
-import { gsap, revealUp, splitLinesReveal, registerGsap, revertSplitText, shouldReduceAnimation, REPLAY } from "@/lib/animations";
+import { gsap, registerGsap, prefersReducedMotion } from "@/lib/animations";
+import SectionHeading from "@/components/SectionHeading";
 import { GithubIcon } from "@/components/Icons";
 import { useTranslation } from "@/i18n/useTranslation";
 
@@ -15,12 +16,80 @@ type ProjectCategory = "professional" | "freelance" | "side";
 
 const CATEGORIES: ProjectCategory[] = ["professional", "freelance", "side"];
 
+const ArrowUpRight: React.FC = () => (
+  <svg viewBox="0 0 12 12" className="pj-arrow" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
+    <path d="M3 9 9 3M4 3h5v5" />
+  </svg>
+);
+
+function hostOf(url?: string) {
+  if (!url) return null;
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+}
+
+/** Screenshot (or, for private work, a config "terminal") inside a browser window on the amber panel. */
+function ProjectMedia({ project, feature, privateLabel }: { project: Project; feature: boolean; privateLabel: string }) {
+  const host = hostOf(project.live) ?? hostOf(project.demo) ?? hostOf(project.source);
+  const stack = project.techs.slice(0, 3).map((s) => `"${s}"`).join(", ");
+  const more = project.techs.length > 3 ? `, +${project.techs.length - 3}` : "";
+
+  return (
+    <div className="pj-media">
+      <div className="pj-window">
+        <div className="pj-window__bar">
+          <span className="pj-window__dots" aria-hidden>
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="pj-window__url">{host ?? privateLabel.toLowerCase()}</span>
+        </div>
+        {project.img ? (
+          <div className="pj-window__shot">
+            <Image
+              src={project.img}
+              alt={project.title}
+              fill
+              sizes={feature ? "(max-width: 767px) 100vw, 55vw" : "(max-width: 767px) 100vw, 45vw"}
+              className="pj-window__img"
+            />
+          </div>
+        ) : (
+          <ol className="pj-window__code" aria-hidden>
+            <li>
+              <span>01</span>project = <b>&quot;{project.title}&quot;</b>
+            </li>
+            <li>
+              <span>02</span>stack = [{stack}
+              {more}]
+            </li>
+            <li>
+              <span>03</span>access ={" "}
+              <em>
+                {project.confidential ? "private" : project.live || project.demo || project.source ? "public" : "on request"}
+              </em>
+            </li>
+            <li>
+              <span>04</span>status = <em>production</em>
+            </li>
+          </ol>
+        )}
+      </div>
+    </div>
+  );
+}
+
 const Projects: React.FC = () => {
   const { t, locale } = useTranslation();
   const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
   const [category, setCategory] = useState<ProjectCategory>("professional");
+  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
 
   const categoryLabels: Record<ProjectCategory, string> = {
     professional: t.projects.professional,
@@ -28,181 +97,139 @@ const Projects: React.FC = () => {
     side: t.projects.side,
   };
 
-  const projects = useMemo(() => {
-    if (category === "professional") return getProfessionalProjects(locale);
-    if (category === "freelance") return getFreelanceProjects(locale);
-    return getSideProjects(locale);
-  }, [category, locale]);
-
-  useGSAP(
-    () => {
-      registerGsap();
-      let cancelled = false;
-
-      document.fonts.ready.then(() => {
-        if (cancelled) return;
-        splitLinesReveal(titleRef.current);
-      });
-
-      return () => {
-        cancelled = true;
-        revertSplitText(titleRef.current);
-      };
-    },
-    { scope: sectionRef, dependencies: [locale, t.projects.title], revertOnUpdate: true }
+  const lists = useMemo(
+    () => ({
+      professional: getProfessionalProjects(locale),
+      freelance: getFreelanceProjects(locale),
+      side: getSideProjects(locale),
+    }),
+    [locale]
   );
+  const projects = lists[category];
+  /* Odd count → the first card spans both columns as a feature. */
+  const hasFeature = projects.length % 2 === 1;
+
+  /* Sliding tab indicator (same idea as the hero nav pill). */
+  const placeIndicator = useCallback(() => {
+    const active = tabsRef.current?.querySelector<HTMLElement>("[aria-pressed='true']");
+    if (active) setIndicator({ left: active.offsetLeft, width: active.offsetWidth });
+  }, []);
+  useEffect(() => {
+    placeIndicator();
+    window.addEventListener("resize", placeIndicator);
+    document.fonts?.ready.then(placeIndicator);
+    return () => window.removeEventListener("resize", placeIndicator);
+  }, [category, locale, placeIndicator]);
 
   useGSAP(
     () => {
-      if (!listRef.current) return;
       registerGsap();
-
-      const rows = listRef.current.querySelectorAll(".project-row");
-      const thumbs = listRef.current.querySelectorAll(".project-thumb");
-
-      gsap.set(rows, { clearProps: "all" });
-
-      revealUp(rows, listRef.current, { stagger: 0.1, y: 40, x: -16 });
-
-      if (!shouldReduceAnimation()) {
-        gsap.fromTo(
-          thumbs,
-          { clipPath: "inset(100% 0 0 0)", scale: 1.06 },
-          {
-            clipPath: "inset(0% 0 0 0)",
-            scale: 1,
-            duration: 1.05,
-            stagger: 0.1,
-            ease: "expo.out",
-            scrollTrigger: {
-              trigger: listRef.current,
-              start: "top 78%",
-              ...REPLAY,
-            },
-          }
-        );
-      } else {
-        gsap.set(thumbs, { clipPath: "inset(0% 0 0 0)", scale: 1 });
-      }
+      const grid = gridRef.current;
+      if (!grid || prefersReducedMotion()) return;
+      const cards = gsap.utils.toArray<HTMLElement>(".pj-card", grid);
+      const windows = gsap.utils.toArray<HTMLElement>(".pj-window", grid);
+      /* Plays on first scroll-in; on tab switches the trigger is already passed, so it plays right away. */
+      const tl = gsap.timeline({ scrollTrigger: { trigger: grid, start: "top 80%", once: true } });
+      tl.fromTo(
+        cards,
+        { opacity: 0, y: 28 },
+        { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: { each: 0.12 } },
+        0
+      ).fromTo(
+        windows,
+        { opacity: 0, y: 22 },
+        { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: { each: 0.12 } },
+        0.18
+      );
     },
-    { scope: sectionRef, dependencies: [category, locale] }
+    { scope: sectionRef, dependencies: [category, locale], revertOnUpdate: true }
   );
 
   return (
     <section ref={sectionRef} id="projects-sec" className="section-pad border-t border-[var(--line-soft)]">
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14">
-        <div>
-          <p className="label mb-4">{t.projects.label}</p>
-          <h2 key={locale} ref={titleRef} className="headline text-[var(--fg)]">
-            {t.projects.title}
-          </h2>
-        </div>
+      <div className="pj-head">
+        <SectionHeading label={t.projects.label} top={t.projects.titleTop} bottom={t.projects.titleBottom} />
 
-        <div className="flex flex-wrap gap-2">
+        <div ref={tabsRef} className="pj-tabs" role="group" aria-label={t.projects.label}>
+          <span
+            className="pj-tabs__ind"
+            aria-hidden
+            style={indicator ? { transform: `translateX(${indicator.left}px)`, width: indicator.width } : undefined}
+          />
           {CATEGORIES.map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => setCategory(key)}
               aria-pressed={category === key}
-              className={`px-4 py-2 text-[var(--step--1)] tracking-[var(--tracking-label)] uppercase font-semibold border transition-colors duration-300 ${
-                category === key
-                  ? "bg-[var(--accent)] text-[#08090b] border-[var(--accent)]"
-                  : "border-[var(--line)] text-[var(--muted)] hover:text-[var(--fg)] hover:border-[var(--fg)]"
-              }`}
+              className={`pj-tabs__btn${category === key ? " is-on" : ""}`}
             >
               {categoryLabels[key]}
+              <sup>{String(lists[key].length).padStart(2, "0")}</sup>
             </button>
           ))}
         </div>
       </div>
 
-      <div ref={listRef} className="flex flex-col">
-        {projects.map((project: Project, index) => (
-          <article
-            key={project.uniqueId}
-            className="project-row group grid grid-cols-1 md:grid-cols-[auto_1fr_auto] gap-4 md:gap-8 items-start md:items-center py-8 border-t border-[var(--line)] last:border-b opacity-0"
-          >
-            <span className="label text-[var(--muted)] pt-1">
-              {String(index + 1).padStart(2, "0")}
-            </span>
+      <div ref={gridRef} className="pj-grid">
+        {projects.map((project: Project, index) => {
+          const feature = hasFeature && index === 0;
+          const primary = project.live
+            ? { href: project.live, label: t.projects.live }
+            : project.demo
+              ? { href: project.demo, label: t.projects.demo }
+              : null;
+          return (
+            <article key={project.uniqueId} className={`pj-card${feature ? " pj-card--feature" : ""}`}>
+              <ProjectMedia project={project} feature={feature} privateLabel={t.projects.privateAccess} />
 
-            <div className="flex flex-col md:flex-row md:items-center gap-5 min-w-0">
-              <div className="project-thumb relative w-full md:w-44 h-32 overflow-hidden bg-[var(--surface)] shrink-0">
-                {project.img ? (
-                  <Image
-                    src={project.img}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 176px"
-                    loading="lazy"
-                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 border border-[var(--line)] bg-[var(--surface)]/80 p-4 text-center">
-                    <span className="label text-[var(--accent)]">{project.title}</span>
-                    {project.confidential && (
-                      <span className="text-[var(--step--1)] text-[var(--muted)] leading-snug">
-                        {t.projects.privateAccess}
-                      </span>
+              <div className="pj-body">
+                <p className="pj-meta">
+                  <span className="pj-meta__num">{String(index + 1).padStart(2, "0")}</span>
+                  {categoryLabels[category]}
+                  {project.confidential && <span className="pj-meta__private">{t.projects.privateAccess}</span>}
+                </p>
+                <h3 className="pj-title">{project.title}</h3>
+                <p className="pj-desc">{project.description}</p>
+
+                <ul className="pj-chips" aria-label="Tech stack">
+                  {project.techs.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+
+                {(primary || project.source) && (
+                  <div className="pj-actions">
+                    {primary && (
+                      <a className="pj-btn pj-btn--primary" href={primary.href} target="_blank" rel="noopener noreferrer">
+                        {primary.label}
+                        <ArrowUpRight />
+                      </a>
+                    )}
+                    {project.live && project.demo && (
+                      <a className="pj-btn" href={project.demo} target="_blank" rel="noopener noreferrer">
+                        {t.projects.demo}
+                        <ArrowUpRight />
+                      </a>
+                    )}
+                    {project.source && (
+                      <a
+                        className="pj-btn"
+                        href={project.source}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title} — ${t.projects.code}`}
+                      >
+                        <GithubIcon size={13} />
+                        {t.projects.code}
+                      </a>
                     )}
                   </div>
                 )}
               </div>
-              <div className="min-w-0">
-                <h3 className="text-[var(--step-2)] font-semibold tracking-tight text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors duration-300">
-                  {project.title}
-                </h3>
-                <p className="text-[var(--muted)] text-[var(--step--1)] mt-2 max-w-xl leading-relaxed">
-                  {project.description}
-                </p>
-                <p className="mt-3 text-[var(--step--1)] text-[var(--muted)] tracking-wide">
-                  {project.techs.join(" · ")}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 md:justify-self-end">
-              {project.demo && (
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-ghost !px-3 !py-2"
-                >
-                  {t.projects.demo}
-                </a>
-              )}
-              {project.live && (
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-ghost !px-3 !py-2"
-                >
-                  {t.projects.live}
-                </a>
-              )}
-              {project.confidential && !project.demo && !project.live && (
-                <span className="btn-ghost !px-3 !py-2 !cursor-default !pointer-events-none text-[var(--muted)]">
-                  {t.projects.privateAccess}
-                </span>
-              )}
-              {project.source && (
-                <a
-                  href={project.source}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-ghost !px-3 !py-2 inline-flex items-center gap-1.5"
-                  aria-label={`${project.title} GitHub`}
-                >
-                  <GithubIcon size={14} />
-                  {t.projects.code}
-                </a>
-              )}
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </section>
   );

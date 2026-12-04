@@ -54,6 +54,28 @@ const Navbar: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
+  /* Hide while the hero (which carries its own nav pill) is on screen. */
+  const [overHero, setOverHero] = useState(true);
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const hero = document.querySelector(".ov-hero");
+      setOverHero(!!hero && hero.getBoundingClientRect().bottom > NAV_BAR_HEIGHT);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
   useEffect(() => {
     const root = document.documentElement;
     if (open) {
@@ -184,7 +206,7 @@ const Navbar: React.FC = () => {
 
   return (
     <>
-      <header className="site-nav">
+      <header className={`site-nav${overHero && !open ? " site-nav--hidden" : ""}`}>
         <div className="site-nav__inner">
           <a
             href="#headline-sec"

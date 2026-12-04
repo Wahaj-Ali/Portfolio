@@ -50,9 +50,26 @@ export const es: Dictionary = {
     ],
     imageAlt: "Wahaj Ali",
   },
+  heroPanel: {
+    home: "Inicio",
+    est: "Desde",
+    scrollDown: "Desliza",
+    liveInDetails: "Hecho en los detalles",
+    availableTitle: "Estoy disponible",
+    availableSub: "para nuevos proyectos",
+    latestWork: "Último trabajo",
+    feed: "Trabajo seleccionado",
+    badge: "Ingeniero Full-Stack e IA",
+    sublineMain: "Ingeniería full-stack y automatización con IA, de la estrategia al producto en producción.",
+    sublineMuted: "Hecho para negocios en crecimiento.",
+    trustTitle: ["La confianza de", "negocios", "en", "más de 5 países"],
+    trustBody: "Agencias, startups y equipos en crecimiento confían en mí para lanzar sistemas en producción que consiguen clientes y automatizan operaciones.",
+  },
   projects: {
     label: "Trabajo seleccionado",
     title: "Proyectos recientes",
+    titleTop: "Un Vistazo a Mis",
+    titleBottom: "Proyectos Recientes",
     professional: "Profesional",
     freelance: "Freelance",
     side: "Personal",
@@ -139,10 +156,15 @@ export const es: Dictionary = {
       "Dashboards ops (leads, pedidos, ads)",
       "Pipelines de eventos por webhooks",
     ],
+    approachTop: "Mi enfoque",
+    approachBottom: "integral de crecimiento",
+    pillars: ["captar", "automatizar", "convertir"],
   },
   journey: {
     label: "Experiencia",
     title: "Mi trayectoria",
+    titleTop: "Mi Trayectoria",
+    titleBottom: "Profesional",
     subtitle:
       "Desde desarrollos junior hasta productos full-stack con IA — roles que definieron cómo entrego software.",
     workTypes: {
@@ -213,6 +235,8 @@ export const es: Dictionary = {
   skills: {
     label: "Capacidades",
     title: "Habilidades y herramientas",
+    titleTop: "Mis Habilidades",
+    titleBottom: "y Herramientas",
     subtitle:
       "Entrega de extremo a extremo — frontend, backend, datos, IA, nube e integraciones que conectan productos.",
     categories: {
@@ -227,6 +251,8 @@ export const es: Dictionary = {
   contact: {
     label: "Contacto",
     title: "¿Tienes un proyecto? Hablemos.",
+    titleTop: "¿Tienes un Proyecto?",
+    titleBottom: "Hablemos.",
     subtitle:
       "¿Diriges una agencia, startup o empresa en crecimiento? Cuéntame dónde se estancan los leads o se atascan las ops — te ayudo a escalar con un AI Growth Engine a medida.",
     email: "Correo",

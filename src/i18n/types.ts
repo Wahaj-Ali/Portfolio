@@ -60,9 +60,26 @@ export interface Dictionary {
     stats: StatItem[];
     imageAlt: string;
   };
+  heroPanel: {
+    home: string;
+    est: string;
+    scrollDown: string;
+    liveInDetails: string;
+    availableTitle: string;
+    availableSub: string;
+    latestWork: string;
+    feed: string;
+    badge: string;
+    sublineMain: string;
+    sublineMuted: string;
+    trustTitle: string[];
+    trustBody: string;
+  };
   projects: {
     label: string;
     title: string;
+    titleTop: string;
+    titleBottom: string;
     professional: string;
     side: string;
     freelance: string;
@@ -84,10 +101,15 @@ export interface Dictionary {
     highlightP2: string;
     highlightP3: string;
     focusAreas: string[];
+    approachTop: string;
+    approachBottom: string;
+    pillars: string[];
   };
   journey: {
     label: string;
     title: string;
+    titleTop: string;
+    titleBottom: string;
     subtitle: string;
     workTypes: {
       onsite: string;
@@ -99,6 +121,8 @@ export interface Dictionary {
   skills: {
     label: string;
     title: string;
+    titleTop: string;
+    titleBottom: string;
     subtitle: string;
     categories: Record<number, SkillCategoryTranslation>;
   };
@@ -112,6 +136,8 @@ export interface Dictionary {
   contact: {
     label: string;
     title: string;
+    titleTop: string;
+    titleBottom: string;
     subtitle: string;
     email: string;
     availability: string;

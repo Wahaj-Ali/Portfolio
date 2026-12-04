@@ -183,16 +183,14 @@ export const skillCategoriesBase: SkillCategoryBase[] = [
 export const experienceBase: ExperienceBase[] = [
   {
     id: 1,
-    company: "CCRIPT",
-    companyUrl: "https://www.linkedin.com/company/ccript",
-    location: "Remote",
+    company: "Neuralogic",
+    location: "US",
     type: "remote",
   },
   {
     id: 2,
-    company: "CCRIPT",
-    companyUrl: "https://www.linkedin.com/company/ccript",
-    location: "Remote",
+    company: "Neuralogic",
+    location: "US",
     type: "remote",
   },
   {

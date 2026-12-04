@@ -1,247 +1,368 @@
-import React, { useRef } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { GithubIcon, LinkedinIcon, UpworkIcon } from "@/components/Icons";
-import { ArrowUpRight } from "lucide-react";
-import StatsStrip from "@/components/StatsStrip";
 import { useGSAP } from "@gsap/react";
-import {
-  gsap,
-  ScrollTrigger,
-  registerGsap,
-  revealUp,
-  shouldReduceAnimation,
-} from "@/lib/animations";
+import { gsap, ScrollTrigger, registerGsap, prefersReducedMotion } from "@/lib/animations";
 import { useTranslation } from "@/i18n/useTranslation";
-import { NAV_BAR_HEIGHT, RESUME_PATH, getCalendlyUrl, SOCIAL_LINKS } from "@/lib/site";
+import { NAV_BAR_HEIGHT, RESUME_PATH, getCalendlyUrl } from "@/lib/site";
+import { countUp } from "@/components/heroCounters";
 
-const socials = [
-  { href: SOCIAL_LINKS.github, label: "GitHub", Icon: GithubIcon },
-  { href: SOCIAL_LINKS.upwork, label: "Upwork", Icon: UpworkIcon },
-  { href: SOCIAL_LINKS.linkedin, label: "LinkedIn", Icon: LinkedinIcon },
+const EST_YEAR = 2022;
+
+/* Real employers & clients — glyphs are simple decorative marks, not logos. */
+const PARTNERS: { name: string; glyph: "circle" | "square" | "tri" | "diamond" | "half" | "plus" }[] = [
+  { name: "Neuralogic", glyph: "circle" },
+  { name: "SQA Agency", glyph: "square" },
+  { name: "Seven Koncepts", glyph: "tri" },
+  { name: "Apex Games", glyph: "diamond" },
+  { name: "Instantly Scaled", glyph: "half" },
+  { name: "Fully Constructed", glyph: "plus" },
 ];
+
+const CLIENT_WORDMARKS = ["Fully Constructed", "Instantly Insured", "Instantly Scaled"];
+
+export const Arrow: React.FC<{ className?: string }> = ({ className }) => (
+  <svg className={className} viewBox="0 0 12 12" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.4">
+    <path d="M3 9 9 3M4 3h5v5" />
+  </svg>
+);
+
+const Glyph: React.FC<{ kind: (typeof PARTNERS)[number]["glyph"] }> = ({ kind }) => (
+  <svg viewBox="0 0 10 10" aria-hidden className="ov-mark__glyph" fill="currentColor">
+    {kind === "circle" && <circle cx="5" cy="5" r="4" />}
+    {kind === "square" && <rect x="1.2" y="1.2" width="7.6" height="7.6" rx="1.2" />}
+    {kind === "tri" && <path d="M5 1 9.2 9H.8Z" />}
+    {kind === "diamond" && <path d="M5 .6 9.4 5 5 9.4.6 5Z" />}
+    {kind === "half" && <path d="M1 5a4 4 0 0 1 8 0Z M1 6.2h8V9H1Z" />}
+    {kind === "plus" && <path d="M4 1h2v3h3v2H6v3H4V6H1V4h3Z" />}
+  </svg>
+);
+
+function splitStat(value: string) {
+  const m = value.match(/^(\d+)(.*)$/);
+  return m ? { n: Number(m[1]), suffix: m[2] } : null;
+}
+
+const Stat: React.FC<{ value: string; className?: string }> = ({ value, className }) => {
+  const parsed = splitStat(value);
+  if (!parsed) return <span className={className}>{value}</span>;
+  return (
+    <span className={className} data-count={parsed.n} data-suffix={parsed.suffix}>
+      {value}
+    </span>
+  );
+};
 
 const Hero: React.FC = () => {
   const { t, locale } = useTranslation();
   const calendlyUrl = getCalendlyUrl();
-  const sectionRef = useRef<HTMLElement>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const bgRef = useRef<HTMLDivElement>(null);
-  const duotoneRef = useRef<HTMLDivElement>(null);
-  const panelLeftRef = useRef<HTMLDivElement>(null);
-  const panelRightRef = useRef<HTMLDivElement>(null);
-  const dotsRef = useRef<HTMLDivElement>(null);
-  const wordmarkRef = useRef<HTMLHeadingElement>(null);
-  const foldRef = useRef<HTMLDivElement>(null);
-  const portraitRef = useRef<HTMLDivElement>(null);
-  const actionsRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
+  const photoRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLDivElement>(null);
+  const [indicator, setIndicator] = useState<{ left: number; width: number; id: string } | null>(null);
+  const [today, setToday] = useState<{ day: string; date: string } | null>(null);
+
+  const [yearsStat, , countriesStat] = t.hero.stats;
+  const navLinks = [
+    { id: "headline-sec", label: t.heroPanel.home },
+    { id: "projects-sec", label: t.nav.work },
+    { id: "about", label: t.nav.about },
+    { id: "experience", label: t.nav.journey },
+  ];
+
+  useEffect(() => {
+    const d = new Date();
+    setToday({
+      day: d.toLocaleDateString(locale, { weekday: "long" }),
+      date: `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")} — ${d.toLocaleDateString(
+        locale,
+        { month: "long", year: "numeric" }
+      )}`,
+    });
+  }, [locale]);
+
+  /* Sliding nav pill: rests on Home, follows the hovered link. */
+  const moveIndicator = useCallback((el: HTMLElement | null) => {
+    if (!el) return;
+    setIndicator({ left: el.offsetLeft, width: el.offsetWidth, id: el.dataset.id ?? "" });
+  }, []);
+  const resetIndicator = useCallback(
+    () => moveIndicator(pillRef.current?.querySelector<HTMLElement>("[data-active]") ?? null),
+    [moveIndicator]
+  );
+
+  useEffect(() => {
+    resetIndicator();
+    window.addEventListener("resize", resetIndicator);
+    document.fonts?.ready.then(resetIndicator);
+    return () => window.removeEventListener("resize", resetIndicator);
+  }, [locale, resetIndicator]);
 
   useGSAP(
     () => {
       registerGsap();
-      const reduced = shouldReduceAnimation();
+      const root = rootRef.current;
+      const html = document.documentElement;
+      if (!root) return;
 
-      if (reduced) {
-        gsap.set([panelLeftRef.current, panelRightRef.current], { xPercent: 0 });
-        gsap.set(duotoneRef.current, { opacity: 0.65 });
-        gsap.set(bgRef.current, { scale: 1 });
-        gsap.set(dotsRef.current, { opacity: 0 });
-        gsap.set(wordmarkRef.current?.children ?? [], { opacity: 1, y: 0 });
-      } else {
-        gsap.set(bgRef.current, { scale: 1.12 });
-        gsap.set(duotoneRef.current, { opacity: 0 });
-        gsap.set([panelLeftRef.current, panelRightRef.current], { xPercent: 0 });
-        gsap.set(dotsRef.current, { opacity: 1, scale: 1 });
-        gsap.fromTo(
-          wordmarkRef.current?.children ?? [],
-          { y: 28, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1.1, stagger: 0.12, ease: "expo.out", delay: 0.15 }
-        );
+      const counters = Array.from(root.querySelectorAll<HTMLElement>(".ov-hero [data-count]"));
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: scrollRef.current,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 0.65,
-          },
-        });
-
-        tl.to(panelLeftRef.current, { xPercent: -100, ease: "none" }, 0)
-          .to(panelRightRef.current, { xPercent: 100, ease: "none" }, 0)
-          .to(duotoneRef.current, { opacity: 1, ease: "none" }, 0)
-          .to(bgRef.current, { scale: 1, ease: "none" }, 0)
-          .to(dotsRef.current, { opacity: 0, scale: 0.5, ease: "none" }, 0.35)
-          .to(
-            wordmarkRef.current?.children ?? [],
-            { y: -18, opacity: 0.35, stagger: 0.04, ease: "none" },
-            0.55
-          );
+      if (prefersReducedMotion()) {
+        html.classList.remove("ov-pre");
+        return;
       }
 
-      revealUp(actionsRef.current, actionsRef.current, { y: 28, start: "top 90%" });
-
-      if (!reduced && portraitRef.current && foldRef.current) {
-        gsap.fromTo(
-          portraitRef.current,
-          { y: 0, rotation: 0 },
-          {
-            y: -28,
-            rotation: 12,
-            ease: "none",
-            scrollTrigger: {
-              trigger: foldRef.current,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.8,
-            },
-          }
+      const EXPO = "expo.out";
+      const tl = gsap.timeline({ defaults: { ease: EXPO } });
+      tl.fromTo(root.querySelectorAll(".ov-title__mask > span"), { yPercent: 105 }, { yPercent: 0, duration: 1, stagger: 0.11 }, 0.1)
+        .fromTo(
+          photoRef.current,
+          { y: 40, opacity: 0, filter: "blur(14px)" },
+          { y: 0, opacity: 1, filter: "blur(0px)", duration: 1.3, clearProps: "filter" },
+          0
+        )
+        .fromTo(root.querySelector(".ov-nav"), { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 }, 0.2)
+        .fromTo(
+          root.querySelectorAll("[data-rise]"),
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.9, stagger: 0.055 },
+          0.35
+        )
+        .fromTo(
+          root.querySelector(".ov-out__progress i"),
+          { scaleX: 0 },
+          { scaleX: 1, duration: 1.6, ease: "power2.inOut" },
+          0.9
         );
-      }
+      counters.forEach((el) => countUp(el, 1.4, 0.6));
+      html.classList.remove("ov-pre");
+
+      /* Photo drifts at 0.12× scroll while the hero is on screen. */
+      gsap.to(photoRef.current?.querySelector(".ov-photo__drift") ?? null, {
+        y: () => (root.querySelector<HTMLElement>(".ov-hero")?.offsetHeight ?? 0) * 0.12,
+        ease: "none",
+        scrollTrigger: {
+          trigger: root.querySelector(".ov-hero"),
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      });
 
       return () => {
         ScrollTrigger.getAll().forEach((st) => {
-          if (st.trigger === scrollRef.current || st.trigger === foldRef.current || st.trigger === actionsRef.current) {
-            st.kill();
-          }
+          if (st.trigger && root.contains(st.trigger as Node)) st.kill();
         });
       };
     },
-    {
-      scope: sectionRef,
-      dependencies: [locale, t.hero.nameFirst, t.hero.statementHighlight],
-      revertOnUpdate: true,
-    }
+    { scope: rootRef, dependencies: [locale], revertOnUpdate: true }
   );
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - NAV_BAR_HEIGHT;
+    const top = id === "headline-sec" ? 0 : el.getBoundingClientRect().top + window.scrollY - NAV_BAR_HEIGHT;
     window.scrollTo({ top, behavior: "smooth" });
   };
+  const go = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    scrollTo(id);
+  };
+
+  const bookCall = calendlyUrl
+    ? { href: calendlyUrl, target: "_blank", rel: "noopener noreferrer" }
+    : { href: "#contact", onClick: go("contact") };
 
   return (
-    <section ref={sectionRef} id="headline-sec" className="hero-cinematic relative">
-      <div ref={scrollRef} className="hero-cinematic__scroll">
-        <div className="hero-stage">
-          <div ref={bgRef} className="hero-stage__bg">
-            <Image
-              src="/assets/bg-hero.webp"
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              quality={82}
-              className="object-cover"
-            />
+    <section ref={rootRef} id="headline-sec" className="ov">
+      <div className="ov-hero">
+        <div className="ov-board">
+          <div className="ov-top">
+            <nav className="ov-nav" aria-label={t.heroPanel.home}>
+              <div ref={pillRef} className="ov-pill" onMouseLeave={resetIndicator}>
+                <span
+                  className="ov-pill__ind"
+                  aria-hidden
+                  style={indicator ? { transform: `translateX(${indicator.left}px)`, width: indicator.width } : undefined}
+                />
+                {navLinks.map((l, i) => (
+                  <a
+                    key={l.id}
+                    href={`#${l.id}`}
+                    onClick={go(l.id)}
+                    onMouseEnter={(e) => moveIndicator(e.currentTarget)}
+                    onFocus={(e) => moveIndicator(e.currentTarget)}
+                    onBlur={resetIndicator}
+                    data-id={l.id}
+                    data-active={i === 0 ? "" : undefined}
+                    className={indicator?.id === l.id ? "is-on" : undefined}
+                    aria-current={i === 0 ? "page" : undefined}
+                  >
+                    {l.label}
+                  </a>
+                ))}
+              </div>
+            </nav>
+
+            <p className="ov-date" data-rise>
+              <span>{today?.day ?? " "}</span>
+              <span>{today ? `${today.date}` : t.contact.timezone}</span>
+            </p>
+
+            <a className="ov-btn ov-contact" href="#contact" onClick={go("contact")} data-rise>
+              <span className="ov-contact__label">{t.nav.contact}</span>
+              <Arrow className="ov-btn__arrow" />
+            </a>
           </div>
 
-          <div ref={duotoneRef} className="hero-stage__duotone" aria-hidden />
-
-          <div className="hero-stage__veil" aria-hidden />
-
-          <div ref={panelLeftRef} className="hero-stage__panel hero-stage__panel--left" aria-hidden />
-          <div ref={panelRightRef} className="hero-stage__panel hero-stage__panel--right" aria-hidden />
-
-          <div ref={dotsRef} className="hero-stage__dots" aria-hidden>
-            <span />
-            <span />
-          </div>
-
-          <h1 ref={wordmarkRef} className="hero-stage__wordmark">
-            <span>{t.hero.nameFirst}</span>
-            <span>{t.hero.nameSecond}</span>
+          <h1 className="ov-title">
+            <span className="ov-sr">{t.hero.name} — </span>
+            <span className="ov-title__line" aria-hidden>
+              <span className="ov-title__mask">
+                <span>{t.hero.nameFirst}</span>
+              </span>
+              <span className="ov-title__year" data-rise suppressHydrationWarning>
+                (’{String(new Date().getFullYear()).slice(2)})
+              </span>
+            </span>
+            <span className="ov-title__line" aria-hidden>
+              <span className="ov-title__mask">
+                <span>{t.hero.nameSecond}</span>
+              </span>
+            </span>
+            <span className="ov-sr">{t.hero.role}</span>
           </h1>
 
-          <p className="hero-stage__meta hero-stage__meta--tl label m-0">{t.hero.role}</p>
-          <p className="hero-stage__meta hero-stage__meta--tr m-0">{t.hero.foldIndex}</p>
-          <p className="hero-stage__meta hero-stage__meta--bl m-0">
-            <span className="hero-stage__scroll-line">{t.hero.scrollHint}</span>
+          <div className="ov-about" data-rise>
+            <p className="ov-label">
+              <i className="ov-dot" aria-hidden /> ({t.hero.statementLabel})
+            </p>
+            <p className="ov-about__copy">{t.hero.bio}</p>
+            <a className="ov-btn ov-about__cta" {...bookCall}>
+              {t.contact.bookCall}
+              <Arrow className="ov-btn__arrow" />
+            </a>
+          </div>
+
+          <div className="ov-figure">
+            <div ref={photoRef} className="ov-photo">
+              <div className="ov-photo__drift">
+                <Image
+                  src="/assets/bg-hero.webp"
+                  alt={t.hero.imageAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 760px) 100vw, 764px"
+                  quality={82}
+                />
+              </div>
+            </div>
+
+            <div className="ov-plate" data-rise aria-hidden>
+              <svg className="ov-plate__mark" viewBox="0 0 28 24">
+                <path d="M0 24 11 3l6 11-5.5 10Z" fill="var(--accent)" />
+                <path d="M14 24 21 11l7 13Z" fill="var(--accent-amber)" />
+              </svg>
+              <span className="ov-plate__name">{t.hero.name}</span>
+              <span className="ov-plate__menu">
+                <i />
+                <i />
+              </span>
+            </div>
+
+            <ul className="ov-logos" data-rise aria-label="Clients">
+              {CLIENT_WORDMARKS.map((c, i) => (
+                <li key={c} className={`ov-logos__item ov-logos__item--${i}`}>
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="ov-growth" data-rise>
+            <span className="ov-growth__check" aria-hidden>
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="m2.5 6.2 2.3 2.3 4.7-4.9" />
+              </svg>
+            </span>
+            {t.hero.statementHighlight}
           </p>
-          <p className="hero-stage__meta hero-stage__meta--br m-0">{t.hero.timezone}</p>
+
+          <div className="ov-frame" data-rise>
+            <div className="ov-card ov-card--dark">
+              <p className="ov-card__num">
+                <Stat value={countriesStat?.value ?? "5+"} />
+              </p>
+              <p className="ov-card__label">{countriesStat?.label}</p>
+              <ul className="ov-marks">
+                {PARTNERS.map((p) => (
+                  <li key={p.name} className="ov-mark">
+                    <Glyph kind={p.glyph} />
+                    <span>{p.name}</span>
+                  </li>
+                ))}
+              </ul>
+              <a className="ov-card__bar" href={RESUME_PATH} download>
+                {t.hero.downloadResume}
+                <Arrow className="ov-btn__arrow" />
+              </a>
+            </div>
+
+            <div className="ov-card ov-card--photo">
+              <Image src="/assets/projects/instantly-scaled.webp" alt="" fill sizes="180px" quality={70} />
+              <p className="ov-card__feed">
+                <span>{t.heroPanel.feed}</span>
+                <span>· 10</span>
+              </p>
+              <p className="ov-card__corner">
+                <Stat className="ov-card__num" value={yearsStat?.value ?? "4+"} />
+                <span>{yearsStat?.label}</span>
+              </p>
+            </div>
+          </div>
+
+          <p className="ov-avail" data-rise>
+            {t.heroPanel.availableTitle}
+            <br />
+            <span>
+              <i className="ov-dot ov-dot--live" aria-hidden /> {t.heroPanel.availableSub}
+            </span>
+          </p>
+
+          <div className="ov-out" data-rise>
+            <p className="ov-out__head">
+              <span className="ov-label">{t.heroPanel.latestWork}</span>
+              <span className="ov-out__title">{t.projects.items.cilaAi?.title ?? "Cila AI"}</span>
+              <span className="ov-out__tag">[{t.projects.demo}]</span>
+            </p>
+            <a className="ov-out__card" href="#projects-sec" onClick={go("projects-sec")} aria-label={t.hero.viewWork}>
+              <span className="ov-out__img">
+                <Image src="/assets/projects/cilaai.webp" alt="" fill sizes="280px" quality={70} />
+              </span>
+              <span className="ov-out__arrow" aria-hidden>
+                <Arrow />
+              </span>
+              <span className="ov-out__progress" aria-hidden>
+                <i />
+              </span>
+            </a>
+          </div>
         </div>
       </div>
 
-      <div className="hero-statement">
-        <div ref={foldRef} className="hero-statement__fold">
-          <span className="hero-statement__index" aria-hidden>
-            {t.hero.foldIndex}
+      <div className="ov-bar">
+        <p className="ov-bar__item">
+          {t.heroPanel.est} <span>{EST_YEAR}</span>
+        </p>
+        <a className="ov-bar__item ov-bar__scroll" href="#manifesto" onClick={go("manifesto")}>
+          {t.heroPanel.scrollDown}
+          <span className="ov-bar__disc" aria-hidden>
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4">
+              <path d="M6 2v8M2.5 6.5 6 10l3.5-3.5" />
+            </svg>
           </span>
-
-          <div className="hero-statement__grid">
-            <div className="hero-statement__content">
-              <p className="label hero-statement__label m-0">{t.hero.statementLabel}</p>
-
-              <p className="hero-statement__text">
-                {t.hero.statementBefore}
-                <span className="hero-statement__highlight">{t.hero.statementHighlight}</span>
-                {t.hero.statementAfter}
-              </p>
-            </div>
-
-            <div ref={portraitRef} className="hero-statement__portrait" aria-hidden>
-              <Image
-                src="/assets/bg-hero.webp"
-                alt=""
-                fill
-                sizes="(max-width: 767px) 42vw, 20vw"
-                quality={75}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div ref={actionsRef} className="hero-statement__actions">
-          <StatsStrip />
-
-          <div className="flex flex-wrap gap-3 mt-8 mb-6">
-            <button type="button" className="btn-primary" onClick={() => scrollTo("contact")}>
-              {t.hero.getInTouch}
-            </button>
-            {calendlyUrl && (
-              <a
-                href={calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary"
-              >
-                {t.contact.bookCall}
-              </a>
-            )}
-            <a href={RESUME_PATH} download className="btn-primary">
-              {t.hero.downloadResume}
-            </a>
-            <button type="button" className="btn-ghost" onClick={() => scrollTo("projects-sec")}>
-              {t.hero.viewWork}
-            </button>
-          </div>
-
-          <div className="space-y-2 mb-4 text-[var(--step--1)] text-[var(--muted)]">
-            <p>{t.hero.availability}</p>
-            <p>{t.hero.responseTime}</p>
-          </div>
-
-          <div className="mt-8 pt-6 border-t border-[var(--line-soft)]">
-            <p className="label mb-4 m-0">{t.hero.socialLabel}</p>
-            <div className="flex flex-wrap gap-3">
-              {socials.map(({ href, label, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                >
-                  <span className="social-link__icon" aria-hidden>
-                    <Icon size={17} />
-                  </span>
-                  <span className="social-link__label">{label}</span>
-                  <ArrowUpRight size={14} className="social-link__arrow" aria-hidden />
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
+        </a>
+        <p className="ov-bar__item ov-bar__muted">{t.heroPanel.liveInDetails}</p>
       </div>
     </section>
   );

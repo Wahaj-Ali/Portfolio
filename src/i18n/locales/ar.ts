@@ -50,9 +50,26 @@ export const ar: Dictionary = {
     ],
     imageAlt: "وهاج علي",
   },
+  heroPanel: {
+    home: "الرئيسية",
+    est: "منذ",
+    scrollDown: "مرّر للأسفل",
+    liveInDetails: "الإتقان في التفاصيل",
+    availableTitle: "أنا متاح",
+    availableSub: "لمشاريع جديدة",
+    latestWork: "أحدث عمل",
+    feed: "أعمال مختارة",
+    badge: "مهندس Full-Stack وذكاء اصطناعي",
+    sublineMain: "هندسة Full-Stack وأتمتة بالذكاء الاصطناعي، من الاستراتيجية حتى الإطلاق.",
+    sublineMuted: "مصمَّم للأعمال النامية.",
+    trustTitle: ["موثوق من", "شركات", "في", "أكثر من 5 دول"],
+    trustBody: "تعتمد عليّ الوكالات والشركات الناشئة والفرق النامية لإطلاق أنظمة إنتاجية تجلب العملاء وتؤتمت العمليات.",
+  },
   projects: {
     label: "أعمال مختارة",
     title: "مشاريع حديثة",
+    titleTop: "نظرة على",
+    titleBottom: "أحدث مشاريعي",
     professional: "احترافي",
     freelance: "عمل حر",
     side: "شخصي",
@@ -139,10 +156,15 @@ export const ar: Dictionary = {
       "لوحات ops (leads، طلبات، إعلانات)",
       "خطوط أحداث عبر webhooks",
     ],
+    approachTop: "نهجي الشامل",
+    approachBottom: "للنمو",
+    pillars: ["استقطاب", "أتمتة", "تحويل"],
   },
   journey: {
     label: "الخبرة",
     title: "مسيرتي",
+    titleTop: "مسيرتي",
+    titleBottom: "المهنية",
     subtitle:
       "من مشاريع junior إلى منتجات full-stack بالذكاء الاصطناعي — أدوار شكلت طريقة إطلاق البرمجيات.",
     workTypes: {
@@ -213,6 +235,8 @@ export const ar: Dictionary = {
   skills: {
     label: "القدرات",
     title: "المهارات والأدوات",
+    titleTop: "مهاراتي",
+    titleBottom: "وأدواتي التقنية",
     subtitle:
       "تسليم شامل — frontend وbackend وبيانات وذكاء اصطناعي وسحابة وتكاملات تربط المنتجات.",
     categories: {
@@ -227,6 +251,8 @@ export const ar: Dictionary = {
   contact: {
     label: "تواصل",
     title: "لديك مشروع؟ لنتحدث.",
+    titleTop: "لديك مشروع؟",
+    titleBottom: "لنتحدث.",
     subtitle:
       "تدير وكالة أو startup أو عملاً نامياً؟ أخبرني أين تتوقف الـ leads أو تتعثر العمليات — سأساعدك على النمو عبر AI Growth Engine مخصص.",
     email: "البريد",

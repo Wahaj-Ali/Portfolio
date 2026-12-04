@@ -1,7 +1,7 @@
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import { Analytics } from "@vercel/analytics/next";
-import { Montserrat, Noto_Sans_Arabic } from "next/font/google";
+import { Archivo, Montserrat, Noto_Sans_Arabic } from "next/font/google";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
 import SkipLink from "@/components/SkipLink";
@@ -12,7 +12,15 @@ const montserrat = Montserrat({
   subsets: ["latin", "latin-ext"],
   variable: "--font-montserrat",
   display: "swap",
-  weight: ["500", "600"],
+  /* Variable (100–900): the About approach block uses light 300 and a 700 hover weight. */
+});
+
+/* Wide display face for the hero title, brand plate and bar labels (variable width axis). */
+const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-archivo",
+  display: "swap",
+  axes: ["wdth"],
 });
 
 const notoSansArabic = Noto_Sans_Arabic({
@@ -34,7 +42,7 @@ export default function App({ Component, pageProps }: AppProps) {
 
   return (
     <div
-      className={`${montserrat.variable} ${notoSansArabic.variable} ${
+      className={`${montserrat.variable} ${archivo.variable} ${notoSansArabic.variable} ${
         isRtl ? notoSansArabic.className : montserrat.className
       }`}
     >

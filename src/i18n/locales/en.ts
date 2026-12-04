@@ -50,9 +50,26 @@ export const en: Dictionary = {
     ],
     imageAlt: "Wahaj Ali",
   },
+  heroPanel: {
+    home: "Home",
+    est: "Est",
+    scrollDown: "Scroll down",
+    liveInDetails: "Built in the details",
+    availableTitle: "I’m available",
+    availableSub: "for new projects",
+    latestWork: "Latest work",
+    feed: "Selected work",
+    badge: "Full-Stack & AI Engineer",
+    sublineMain: "Full-stack engineering and AI automation, from strategy to shipped product.",
+    sublineMuted: "Built for growing businesses.",
+    trustTitle: ["Trusted by", "businesses", "across", "5+ countries"],
+    trustBody: "Agencies, startups and growing teams rely on me to ship production systems that win clients and run operations on autopilot.",
+  },
   projects: {
     label: "Selected work",
     title: "Recent projects",
+    titleTop: "A Look at My",
+    titleBottom: "Recent Projects",
     professional: "Professional",
     freelance: "Freelance",
     side: "Side",
@@ -139,10 +156,15 @@ export const en: Dictionary = {
       "Ops dashboards (leads, orders, ads)",
       "Webhook-driven event pipelines",
     ],
+    approachTop: "My Complete",
+    approachBottom: "Growth Approach",
+    pillars: ["acquire", "automate", "convert"],
   },
   journey: {
     label: "Experience",
     title: "My journey",
+    titleTop: "My Professional",
+    titleBottom: "Journey",
     subtitle: "From junior builds to full-stack AI products — roles that shaped how I ship software.",
     workTypes: {
       onsite: "Onsite",
@@ -212,6 +234,8 @@ export const en: Dictionary = {
   skills: {
     label: "Capabilities",
     title: "Skills & tools",
+    titleTop: "My Technical",
+    titleBottom: "Skills & Tools",
     subtitle:
       "End-to-end delivery — frontend, backend, data, AI, cloud, and the integrations that tie products together.",
     categories: {
@@ -226,6 +250,8 @@ export const en: Dictionary = {
   contact: {
     label: "Contact",
     title: "Have a project? Let's talk.",
+    titleTop: "Have a Project?",
+    titleBottom: "Let's Talk.",
     subtitle:
       "Running an agency, startup, or growing business? Tell me where leads stall or ops drag — I'll help you scale with a custom AI Growth Engine.",
     email: "Email",
