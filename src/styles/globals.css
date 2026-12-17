@@ -1381,127 +1381,7 @@ html[dir="rtl"] .text-end-on-rtl {
   }
 }
 
-.pj-tabs {
-  position: relative;
-  display: inline-flex;
-  align-self: flex-start;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.03);
-}
-
 @media (min-width: 768px) {
-  .pj-tabs {
-    align-self: auto;
-  }
-}
-
-.pj-tabs__ind {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 0;
-  width: 0;
-  border-radius: 999px;
-  background: var(--accent);
-  transition:
-    transform 0.45s var(--ease-out),
-    width 0.45s var(--ease-out);
-}
-
-.pj-tabs__btn {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 4px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted);
-  white-space: nowrap;
-  transition: color 0.3s var(--ease-out);
-}
-
-.pj-tabs__btn:hover {
-  color: var(--fg);
-}
-
-.pj-tabs__btn.is-on {
-  color: var(--bg);
-}
-
-.pj-tabs__btn sup {
-  top: 0;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 10px;
-  line-height: 1;
-}
-
-.pj-tabs__btn:focus-visible {
-  outline: 2px solid var(--accent-amber);
-  outline-offset: 2px;
-}
-
-/* Grid */
-.pj-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-}
-
-@media (min-width: 768px) {
-  .pj-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pj-card--feature {
-    grid-column: 1 / -1;
-  }
-}
-
-.pj-card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.015);
-  transition:
-    transform 0.5s var(--ease-out),
-    border-color 0.5s var(--ease-out);
-}
-
-.pj-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.16);
-}
-
-@media (min-width: 1024px) {
-  .pj-card--feature {
-    flex-direction: row;
-  }
-
-  .pj-card--feature .pj-media {
-    flex: 1.35;
-    min-height: 420px;
-  }
-
-  .pj-card--feature .pj-body {
-    flex: 1;
-    padding: 36px;
-  }
-}
-
-/* Media: amber panel + browser window */
-.pj-media {
-  display: grid;
-  place-items: center;
-  padding: 36px 28px;
-  min-height: 280px;
-  background: var(--xp-panel);
-  background-color: #4a3825;
-  overflow: hidden;
 }
 
 .pj-window {
@@ -1555,10 +1435,6 @@ html[dir="rtl"] .text-end-on-rtl {
   transition: transform 0.9s var(--ease-out);
 }
 
-.pj-card:hover .pj-window__img {
-  transform: scale(1.04);
-}
-
 .pj-window__code {
   margin: 0;
   padding: 18px 18px 22px;
@@ -1591,57 +1467,6 @@ html[dir="rtl"] .text-end-on-rtl {
 .pj-window__code em {
   font-style: normal;
   color: var(--accent);
-}
-
-/* Body */
-.pj-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 26px 26px 28px;
-}
-
-.pj-meta {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.pj-meta__num {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  letter-spacing: 0;
-  color: var(--accent);
-}
-
-.pj-meta__private {
-  padding: 3px 9px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-}
-
-.pj-title {
-  margin: 14px 0 0;
-  font-size: clamp(22px, 2vw, 28px);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--fg);
-}
-
-.pj-desc {
-  margin: 12px 0 0;
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: var(--muted);
 }
 
 .pj-chips {
@@ -1719,15 +1544,12 @@ html[dir="rtl"] .text-end-on-rtl {
 }
 
 @media (hover: none) {
-  .pj-card:hover,
   .pj-btn:hover {
     transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pj-tabs__ind,
-  .pj-card,
   .pj-window__img,
   .pj-arrow {
     transition: none;
@@ -2920,7 +2742,6 @@ html[dir="rtl"] .hx-term {
     padding-top: 16px;
   }
 
-
   .hx-stats {
     gap: 24px;
   }
@@ -3181,5 +3002,327 @@ html[dir="rtl"] .hx-term {
   .nv.is-scrolled .nv-slot,
   .nv-pill__ind {
     transition: none;
+  }
+}
+
+/* —— Projects · folder tabs ——
+   One folder per category (Professional, Freelance, Side), stacked in a single grid cell; each folder's
+   tab is part of its shape and the tabs sit side by side along the top edge. The front folder hides the
+   others' bodies; only their tabs show. Tones step through the amber palette with AA text per tone. */
+.fd {
+  --fd-tab-h: 56px;
+  --fd-r: 16px;
+  --fd-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  display: grid;
+}
+
+.fd-folder {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* Every folder spans the whole stack, so its own box would sit over the other tabs: let the
+     pointer through and take it only on tabs and the front folder's content. */
+  pointer-events: none;
+  transition: transform 0.3s var(--fd-ease);
+}
+
+.fd-tab,
+.fd-folder.is-front .fd-body {
+  pointer-events: auto;
+}
+
+.fd-tone-0 {
+  --fd-bg: #1b1e24;
+  --fd-fg: var(--fg);
+  --fd-muted: #a3a8b0;
+  --fd-line: rgba(255, 255, 255, 0.12);
+}
+
+.fd-tone-1 {
+  --fd-bg: #2c241d;
+  --fd-fg: var(--fg);
+  --fd-muted: #c2b4a4;
+  --fd-line: rgba(255, 255, 255, 0.14);
+}
+
+.fd-tone-2 {
+  --fd-bg: #6a5035;
+  --fd-fg: var(--cream);
+  --fd-muted: rgba(255, 247, 236, 0.82);
+  --fd-line: rgba(255, 247, 236, 0.24);
+}
+
+.fd-tone-3 {
+  --fd-bg: #cfa577;
+  --fd-fg: #1a130c;
+  --fd-muted: rgba(26, 19, 12, 0.76);
+  --fd-line: rgba(26, 19, 12, 0.22);
+}
+
+/* The tab: part of the folder's silhouette, placed in its own slot along the top edge. */
+.fd-tab {
+  position: relative;
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% / var(--fd-n) - 8px);
+  height: var(--fd-tab-h);
+  margin-inline-start: calc(var(--fd-i) * (100% / var(--fd-n)));
+  padding: 0 20px;
+  border-radius: 14px 14px 0 0;
+  background: var(--fd-bg);
+  color: var(--fd-fg);
+  text-align: start;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* Invisible hit area under the tab, so the hover lift can't pull the tab out from under the pointer. */
+.fd-tab > .fd-tab__hit {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 8px;
+}
+
+.fd-folder:last-child .fd-tab {
+  width: calc(100% / var(--fd-n));
+}
+
+/* Concave shoulders where the tab meets the folder top. */
+.fd-tab::before,
+.fd-tab::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.fd-tab::before {
+  left: -14px;
+  background: radial-gradient(circle at 0 0, transparent 13.5px, var(--fd-bg) 14px);
+}
+
+.fd-tab::after {
+  right: -14px;
+  background: radial-gradient(circle at 100% 0, transparent 13.5px, var(--fd-bg) 14px);
+}
+
+.fd-folder:first-child .fd-tab::before,
+.fd-folder:last-child .fd-tab::after {
+  display: none;
+}
+
+html[dir="rtl"] .fd-folder:first-child .fd-tab::before,
+html[dir="rtl"] .fd-folder:last-child .fd-tab::after {
+  display: block;
+}
+
+html[dir="rtl"] .fd-folder:first-child .fd-tab::after,
+html[dir="rtl"] .fd-folder:last-child .fd-tab::before {
+  display: none;
+}
+
+.fd-tab {
+  justify-content: space-between;
+}
+
+.fd-tab__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.fd-tab__count {
+  flex: none;
+  font-family: var(--xp-mono);
+  font-size: 12px;
+  color: var(--fd-muted);
+}
+
+.fd-tab:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: -4px;
+}
+
+.fd-folder.is-front .fd-tab {
+  cursor: default;
+}
+
+/* A back folder lifts slightly when its tab is pointed at or focused. */
+@media (hover: hover) {
+  .fd-folder:not(.is-front):hover {
+    transform: translateY(-6px);
+  }
+}
+
+.fd-folder:not(.is-front):focus-within {
+  transform: translateY(-6px);
+}
+
+/* The folder body: copy on one side, media on the other. */
+.fd-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(8px, 1.5vw, 20px) clamp(28px, 4vw, 56px);
+  border-radius: var(--fd-r);
+  background: var(--fd-bg);
+  color: var(--fd-fg);
+}
+
+.fd-folder:first-child .fd-body {
+  border-start-start-radius: 0;
+}
+
+.fd-folder:last-child .fd-body {
+  border-start-end-radius: 0;
+}
+
+/* One project per row inside the folder, separated by hairlines. */
+.fd-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  padding-block: clamp(28px, 3.5vw, 44px);
+}
+
+.fd-row + .fd-row {
+  border-top: 1px solid var(--fd-line);
+}
+
+.fd-copy {
+  min-width: 0;
+}
+
+.fd-meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fd-muted);
+}
+
+.fd-meta__num {
+  font-family: var(--xp-mono);
+  letter-spacing: 0;
+}
+
+.fd-meta__private {
+  padding: 3px 9px;
+  border: 1px solid var(--fd-line);
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.fd-title {
+  margin: 16px 0 0;
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--fd-fg);
+}
+
+.fd-desc {
+  max-width: 34rem;
+  margin: 14px 0 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--fd-muted);
+}
+
+.fd-chips {
+  margin-top: 20px;
+}
+
+.fd-body .pj-chips li {
+  border-color: var(--fd-line);
+  color: var(--fd-muted);
+}
+
+.fd-actions {
+  margin-top: 0;
+  padding-top: 26px;
+}
+
+.fd-body .pj-btn:not(.pj-btn--primary) {
+  border-color: var(--fd-line);
+  color: var(--fd-fg);
+}
+
+.fd-body .pj-btn:not(.pj-btn--primary):hover {
+  border-color: var(--fd-fg);
+}
+
+.fd-media {
+  min-width: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.fd-window {
+  width: 100%;
+  transform-origin: 50% 50%;
+}
+
+/* Phones: numbered tabs, media above a single-column copy block. */
+@media (max-width: 767px) {
+  .fd {
+    --fd-tab-h: 46px;
+  }
+
+  .fd-tab {
+    justify-content: center;
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .fd-tab__label {
+    font-size: 13px;
+  }
+
+  /* three tabs share a phone's width: the label matters more than the count */
+  .fd-tab__count {
+    display: none;
+  }
+
+  .fd-body {
+    padding: 4px 18px;
+  }
+
+  .fd-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding-block: 26px;
+  }
+
+  .fd-media {
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fd-folder {
+    transition: none;
+  }
+
+  .fd-folder:not(.is-front):hover,
+  .fd-folder:not(.is-front):focus-within {
+    transform: none;
   }
 }
