@@ -1,10 +1,9 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { gsap, registerGsap, prefersReducedMotion } from "@/lib/animations";
 import { useTranslation } from "@/i18n/useTranslation";
 import { NAV_BAR_HEIGHT, RESUME_PATH, getCalendlyUrl } from "@/lib/site";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { countUp } from "@/components/heroCounters";
 
 /* Real employers only (no logos): the hero's "Worked with" proof line. */
@@ -55,45 +54,9 @@ const Hero: React.FC = () => {
   const { t, locale } = useTranslation();
   const calendlyUrl = getCalendlyUrl();
   const rootRef = useRef<HTMLElement>(null);
-  const pillRef = useRef<HTMLDivElement>(null);
-  const [indicator, setIndicator] = useState<{
-    left: number;
-    width: number;
-    id: string;
-  } | null>(null);
 
   const [yearsStat, appsStat, countriesStat] = t.hero.stats;
   const stats = [yearsStat, appsStat, countriesStat].filter(Boolean);
-  const navLinks = [
-    { id: "headline-sec", label: t.heroPanel.home },
-    { id: "projects-sec", label: t.nav.work },
-    { id: "about", label: t.nav.about },
-    { id: "experience", label: t.nav.journey },
-  ];
-
-  /* Sliding nav pill: rests on Home, follows the hovered or focused link. */
-  const moveIndicator = useCallback((el: HTMLElement | null) => {
-    if (!el) return;
-    setIndicator({
-      left: el.offsetLeft,
-      width: el.offsetWidth,
-      id: el.dataset.id ?? "",
-    });
-  }, []);
-  const resetIndicator = useCallback(
-    () =>
-      moveIndicator(
-        pillRef.current?.querySelector<HTMLElement>("[data-active]") ?? null,
-      ),
-    [moveIndicator],
-  );
-
-  useEffect(() => {
-    resetIndicator();
-    window.addEventListener("resize", resetIndicator);
-    document.fonts?.ready.then(resetIndicator);
-    return () => window.removeEventListener("resize", resetIndicator);
-  }, [locale, resetIndicator]);
 
   useGSAP(
     () => {
@@ -111,12 +74,6 @@ const Hero: React.FC = () => {
          the config window types its lines, then the proof counts up. */
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
       tl.fromTo(
-        root.querySelector(".hx-top"),
-        { y: -14, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8 },
-        0,
-      )
-        .fromTo(
           root.querySelectorAll(".hx-line > span"),
           { yPercent: 105 },
           { yPercent: 0, duration: 1.1, stagger: 0.12 },
@@ -183,51 +140,6 @@ const Hero: React.FC = () => {
 
   return (
     <section ref={rootRef} id="headline-sec" className="hx">
-      <div className="hx-top">
-        <nav className="hx-nav" aria-label={t.heroPanel.home}>
-          <div ref={pillRef} className="hx-pill" onMouseLeave={resetIndicator}>
-            <span
-              className="hx-pill__ind"
-              aria-hidden
-              style={
-                indicator
-                  ? {
-                      transform: `translateX(${indicator.left}px)`,
-                      width: indicator.width,
-                    }
-                  : undefined
-              }
-            />
-            {navLinks.map((l, i) => (
-              <a
-                key={l.id}
-                href={`#${l.id}`}
-                onClick={go(l.id)}
-                onMouseEnter={(e) => moveIndicator(e.currentTarget)}
-                onFocus={(e) => moveIndicator(e.currentTarget)}
-                onBlur={resetIndicator}
-                data-id={l.id}
-                data-active={i === 0 ? "" : undefined}
-                className={indicator?.id === l.id ? "is-on" : undefined}
-                aria-current={i === 0 ? "page" : undefined}
-              >
-                {l.label}
-              </a>
-            ))}
-          </div>
-          <LanguageSwitcher compact className="hx-lang" />
-        </nav>
-        <a
-          className="hx-btn hx-btn--ghost hx-btn--sm"
-          href="#contact"
-          onClick={go("contact")}
-          aria-label={t.nav.contact}
-        >
-          <span className="hx-btn__label">{t.nav.contact}</span>
-          <Arrow className="hx-btn__icon" />
-        </a>
-      </div>
-
       <div className="hx-main">
         <div className="hx-copy">
           <h1 className="hx-title">

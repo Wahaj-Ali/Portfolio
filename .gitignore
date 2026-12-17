@@ -41,3 +41,8 @@ next-env.d.ts
 
 # lighthouse reports
 lighthouse-report*.json
+
+# impeccable (local design-tool files: context, design system, reviews)
+/.impeccable/
+/PRODUCT.md
+/DESIGN.md

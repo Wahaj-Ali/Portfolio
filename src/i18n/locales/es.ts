@@ -27,7 +27,7 @@ export const es: Dictionary = {
     name: "Wahaj Ali",
     nameFirst: "Wahaj",
     nameSecond: "Ali",
-    bio: "Construyo AI Growth Engines a medida para agencias, startups y negocios en crecimiento, desde el funnel que capta al cliente hasta el CRM y los agentes de IA que cierran la venta.",
+    bio: "A medida para agencias, startups y negocios en crecimiento: desde el funnel que capta al cliente hasta el CRM y los agentes de IA que cierran la venta.",
     statementLabel: "Introducción",
     statementBefore: "La mayoría de los negocios no necesitan otra herramienta. Necesitan un ",
     statementHighlight: "AI Growth Engine",

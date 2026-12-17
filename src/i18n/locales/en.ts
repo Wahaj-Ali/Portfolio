@@ -27,7 +27,7 @@ export const en: Dictionary = {
     name: "Wahaj Ali",
     nameFirst: "Wahaj",
     nameSecond: "Ali",
-    bio: "I build custom AI Growth Engines for agencies, startups and growing businesses, from the funnel that wins the lead to the CRM and AI agents that close it.",
+    bio: "Custom-built for agencies, startups and growing businesses, from the funnel that wins the lead to the CRM and AI agents that close it.",
     statementLabel: "Introduction",
     statementBefore: "Most businesses don't need another tool. They need an ",
     statementHighlight: "AI Growth Engine",
