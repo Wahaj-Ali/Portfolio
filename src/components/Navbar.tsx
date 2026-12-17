@@ -4,6 +4,7 @@ import { gsap, registerGsap } from "@/lib/animations";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useTranslation } from "@/i18n/useTranslation";
 import { NAV_BAR_HEIGHT, RESUME_PATH } from "@/lib/site";
+import { lockScroll, smoothScrollTo } from "@/lib/smoothScroll";
 
 /* Sections the nav tracks; only the first four have a pill link (Contact is its own button). */
 const SECTION_IDS = ["headline-sec", "projects-sec", "about", "experience", "skills", "contact"] as const;
@@ -113,11 +114,14 @@ const Navbar: React.FC = () => {
     if (open) {
       root.style.overflow = "hidden";
       root.dataset.menuOpen = "true";
+      lockScroll(true);
     } else {
       root.style.overflow = "";
       delete root.dataset.menuOpen;
+      lockScroll(false);
     }
     return () => {
+      lockScroll(false);
       root.style.overflow = "";
       delete root.dataset.menuOpen;
     };
@@ -217,10 +221,7 @@ const Navbar: React.FC = () => {
     (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
       e.preventDefault();
       const scrollToTarget = () => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const top = el.getBoundingClientRect().top + window.scrollY - NAV_BAR_HEIGHT;
-        window.scrollTo({ top, behavior: "smooth" });
+        smoothScrollTo(id);
       };
 
       if (open) {
@@ -311,6 +312,7 @@ const Navbar: React.FC = () => {
         ref={menuRef}
         id="mobile-menu"
         role="dialog"
+        data-lenis-prevent
         aria-modal="true"
         aria-label={t.nav.menu}
         className="fixed inset-0 z-[100] md:hidden bg-[var(--bg)] invisible opacity-0"

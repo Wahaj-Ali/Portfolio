@@ -1,3 +1,4 @@
+import "lenis/dist/lenis.css";
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import { Analytics } from "@vercel/analytics/next";
@@ -6,6 +7,7 @@ import { useRouter } from "next/router";
 import { useEffect } from "react";
 import SkipLink from "@/components/SkipLink";
 import BackToTop from "@/components/BackToTop";
+import SmoothScroll from "@/components/SmoothScroll";
 import { isRtlLocale } from "@/i18n/config";
 
 const montserrat = Montserrat({
@@ -46,6 +48,7 @@ export default function App({ Component, pageProps }: AppProps) {
         isRtl ? notoSansArabic.className : montserrat.className
       }`}
     >
+      <SmoothScroll />
       <SkipLink />
       <BackToTop />
       <Component {...pageProps} />

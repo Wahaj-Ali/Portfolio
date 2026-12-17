@@ -3,7 +3,8 @@ import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { gsap, registerGsap, prefersReducedMotion } from "@/lib/animations";
 import { useTranslation } from "@/i18n/useTranslation";
-import { NAV_BAR_HEIGHT, RESUME_PATH, getCalendlyUrl } from "@/lib/site";
+import { RESUME_PATH, getCalendlyUrl } from "@/lib/site";
+import { smoothScrollTo } from "@/lib/smoothScroll";
 import { countUp } from "@/components/heroCounters";
 
 /* Real employers only (no logos): the hero's "Worked with" proof line. */
@@ -121,13 +122,8 @@ const Hero: React.FC = () => {
   );
 
   const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const top =
-      id === "headline-sec"
-        ? 0
-        : el.getBoundingClientRect().top + window.scrollY - NAV_BAR_HEIGHT;
-    window.scrollTo({ top, behavior: "smooth" });
+    if (id === "headline-sec") smoothScrollTo(0);
+    else smoothScrollTo(id);
   };
   const go = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();

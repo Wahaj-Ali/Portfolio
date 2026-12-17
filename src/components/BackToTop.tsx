@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { ChevronUpIcon } from "@/components/Icons";
-import { prefersReducedMotion } from "@/lib/animations";
+import { smoothScrollTo } from "@/lib/smoothScroll";
 import { useTranslation } from "@/i18n/useTranslation";
 
 const SHOW_AFTER_PX = 480;
@@ -20,10 +20,7 @@ const BackToTop: React.FC = () => {
   }, []);
 
   const scrollToTop = useCallback(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
-    });
+    smoothScrollTo(0);
   }, []);
 
   return (
