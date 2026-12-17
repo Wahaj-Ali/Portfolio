@@ -138,12 +138,9 @@ export const ur: Dictionary = {
     paragraph2: "ایک بڑھتی ہوئی کمپنی کو کلائنٹس حاصل کرنے اور برقرار رکھنے کے لیے جو کچھ چاہیے، ایک ہی نظام کے طور پر: انٹیک فنلز، آپ کے فروخت کے طریقے کے مطابق CRM، AI ایجنٹس جو آپ کی لیڈز کو کال، میسج اور ای میل کرتے ہیں، اور ڈیش بورڈز جو دکھاتے ہیں کہ ہر لیڈ اور آرڈر کہاں سے آیا۔ یہ تب بھی کام کرتا رہتا ہے جب آپ کا کوئی ٹول بند ہو جائے۔",
     whatIDo: "میں کیا بناتا ہوں",
     highlight: "Production میں ثبوت",
-    highlightP1:
-      "CMS-driven multi-step funnels جو quiz اور checkout traffic کو attributable leads اور orders میں بدلتے ہیں۔",
-    highlightP2:
-      "Custom CRMs اور ops dashboards — leads، funnel drop-off، abandonment recovery، ads، اور live contact timelines۔",
-    highlightP3:
-      "Webhook-driven backends جو GHL جیسے tools sync کرتے ہیں — یا آپ کے لیے بنایا گیا custom CRM چلاتے ہیں — calls، SMS، اور email outreach کے AI agents کے ساتھ، Postgres کو source of truth رکھتے ہوئے۔",
+    highlightP1: "ملٹی اسٹیپ فنلز جو کوئز اور چیک آؤٹ کے وزیٹرز کو لیڈز اور آرڈرز میں بدلتے ہیں، اور ہر ایک کو اُس اشتہار یا صفحے تک ٹریس کرتے ہیں جہاں سے وہ آیا۔",
+    highlightP2: "کسٹم CRMs اور ڈیش بورڈز جو ہر لیڈ، لوگ کہاں رُکتے ہیں، کیا واپس حاصل ہوا اور ہر اشتہار کی کارکردگی، سب ایک لائیو ویو میں دکھاتے ہیں۔",
+    highlightP3: "ایسے سسٹمز جو آپ کے ٹولز کو ہم آہنگ رکھتے ہیں، چاہے وہ GoHighLevel ہو یا میرا بنایا ہوا CRM، ساتھ میں AI ایجنٹس جو لیڈز کو کال، میسج اور ای میل کرتے ہیں، سب ایک قابلِ اعتماد ڈیٹابیس سے۔",
     focusAreas: [
       "Multi-step acquisition funnels",
       "Custom CRM builds",

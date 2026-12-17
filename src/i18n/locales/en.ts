@@ -138,12 +138,9 @@ export const en: Dictionary = {
     paragraph2: "Everything a growing company needs to win and keep clients, built as one system: intake funnels, a CRM that fits how you sell, AI agents that call, text and email your leads, and dashboards that show where every lead and order came from. It keeps converting even when one of your tools goes down.",
     whatIDo: "What I build",
     highlight: "Proof in production",
-    highlightP1:
-      "CMS-driven multi-step funnels that turn quiz and checkout traffic into attributable leads and orders.",
-    highlightP2:
-      "Custom CRMs and ops dashboards for leads, funnel drop-off, abandonment recovery, ads, and live contact timelines.",
-    highlightP3:
-      "Webhook-driven backends that sync tools like GHL — or power a CRM I built for you — plus AI agents for calls, SMS, and email outreach, with Postgres as the source of truth.",
+    highlightP1: "Multi-step funnels that turn quiz and checkout visitors into leads and orders, with every one traced back to the ad or page it came from.",
+    highlightP2: "Custom CRMs and dashboards that show every lead, where people drop off, what was recovered and how each ad performs, in one live view.",
+    highlightP3: "Systems that keep your tools in sync, whether that's GoHighLevel or a CRM I built for you, plus AI agents that call, text and email leads, all from one reliable database.",
     focusAreas: [
       "Multi-step acquisition funnels",
       "Custom CRM builds",

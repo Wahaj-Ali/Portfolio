@@ -115,9 +115,6 @@ const Tile: React.FC<{
             {cat.skills.length} · {String(index + 1).padStart(2, "0")}
           </p>
         </div>
-        <span className="sk-tile__plus" aria-hidden>
-          <Plus size={10} strokeWidth={2} />
-        </span>
       </header>
       {visual && visualPos === "top" && visual}
       <Chips skills={cat.skills} />
@@ -184,9 +181,6 @@ const Skills: React.FC = () => {
 
         <div className="sk-col">
           <div className="sk-tile sk-tile--dark sk-text" data-delay={0.12}>
-            <span className="sk-tile__plus sk-text__plus" aria-hidden>
-              <Plus size={10} strokeWidth={2} />
-            </span>
             <p>{t.skills.subtitle}</p>
           </div>
           <Tile

@@ -46,7 +46,9 @@ function ProjectMedia({ project, feature, privateLabel }: { project: Project; fe
             <i />
             <i />
           </span>
-          <span className="pj-window__url">{host ?? privateLabel.toLowerCase()}</span>
+          <span className="pj-window__url">
+            {host ?? `${project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.config`}
+          </span>
         </div>
         {project.img ? (
           <div className="pj-window__shot">

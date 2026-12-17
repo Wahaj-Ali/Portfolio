@@ -177,7 +177,12 @@ const Approach: React.FC = () => {
                   <li
                     key={deg}
                     className="absolute"
-                    style={{ left: `${pos.x}%`, top: `${pos.y}%`, transform: "translate(-50%, -50%)" }}
+                    style={{
+                      left: `${pos.x}%`,
+                      top: `${pos.y}%`,
+                      /* Anchor shifts toward the circle as labels near an edge, so they never clip. */
+                      transform: `translate(${(-50 - 30 * Math.cos((deg * Math.PI) / 180)).toFixed(1)}%, -50%)`,
+                    }}
                   >
                     <span
                       data-ap="label"

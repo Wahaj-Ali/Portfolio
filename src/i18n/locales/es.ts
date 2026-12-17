@@ -138,12 +138,9 @@ export const es: Dictionary = {
     paragraph2: "Todo lo que una empresa en crecimiento necesita para ganar y retener clientes, construido como un solo sistema: funnels de captación, un CRM adaptado a tu forma de vender, agentes de IA que llaman, escriben y envían emails a tus leads, y paneles que muestran de dónde viene cada lead y cada pedido. Sigue convirtiendo incluso cuando una de tus herramientas falla.",
     whatIDo: "Qué construyo",
     highlight: "Prueba en producción",
-    highlightP1:
-      "Funnels multi-paso definidos por CMS que convierten tráfico de quiz y checkout en leads y pedidos atribuibles.",
-    highlightP2:
-      "CRMs a medida y dashboards ops para leads, drop-off de funnel, recuperación de abandono, anuncios y timelines de contactos en vivo.",
-    highlightP3:
-      "Backends impulsados por webhooks que sincronizan herramientas como GHL — o impulsan un CRM que construí para ti — más agentes de IA para llamadas, SMS y email, con Postgres como fuente de verdad.",
+    highlightP1: "Funnels de varios pasos que convierten a los visitantes de quizzes y checkout en leads y pedidos, cada uno rastreado hasta el anuncio o la página de donde vino.",
+    highlightP2: "CRMs a medida y paneles que muestran cada lead, dónde abandona la gente, qué se recuperó y cómo rinde cada anuncio, todo en una vista en vivo.",
+    highlightP3: "Sistemas que mantienen tus herramientas sincronizadas, ya sea GoHighLevel o un CRM que construí para ti, además de agentes de IA que llaman, escriben y envían emails a los leads, todo desde una base de datos fiable.",
     focusAreas: [
       "Funnels de adquisición multi-paso",
       "Construcción de CRMs a medida",
