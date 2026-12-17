@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "title": "Design System: Wahaj Ali — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "workshop-black": { "role": "neutral", "displayName": "Workshop Black", "canonical": "#08090b", "tonalRamp": ["#08090b", "#101216", "#17191d", "#22252b", "#3a3e45", "#5b6068", "#888d96", "#c9ccd2"] },
+      "graphite": { "role": "neutral", "displayName": "Graphite", "canonical": "#101216", "tonalRamp": ["#08090b", "#101216", "#17191d", "#22252b", "#3a3e45", "#5b6068", "#888d96", "#c9ccd2"] },
+      "window-black": { "role": "neutral", "displayName": "Window Black", "canonical": "#17191d", "tonalRamp": ["#08090b", "#101216", "#17191d", "#22252b", "#3a3e45", "#5b6068", "#888d96", "#c9ccd2"] },
+      "chalk": { "role": "neutral", "displayName": "Chalk", "canonical": "#f4f5f7", "tonalRamp": ["#22252b", "#3a3e45", "#5b6068", "#888d96", "#c9ccd2", "#e1e3e7", "#f4f5f7", "#fbfbfc"] },
+      "smoke": { "role": "neutral", "displayName": "Smoke", "canonical": "#888d96", "tonalRamp": ["#22252b", "#3a3e45", "#5b6068", "#737882", "#888d96", "#a6aab1", "#c9ccd2", "#e1e3e7"] },
+      "steel-blue": { "role": "primary", "displayName": "Steel Blue", "canonical": "#7da3c0", "tonalRamp": ["#1b2731", "#2a3d4d", "#3d576b", "#557590", "#7da3c0", "#9dbbd2", "#c2d6e5", "#e6eff5"] },
+      "lamp-amber": { "role": "secondary", "displayName": "Lamp Amber", "canonical": "#d4a574", "tonalRamp": ["#2c1e10", "#4a3825", "#6a5035", "#a9845b", "#d4a574", "#e2bf98", "#eed8bf", "#f8efe4"] },
+      "ember-glass": { "role": "secondary", "displayName": "Ember Glass", "canonical": "#1d1510" },
+      "amber-panel-top": { "role": "secondary", "displayName": "Amber Panel (top)", "canonical": "#cfa577" },
+      "amber-panel-base": { "role": "secondary", "displayName": "Amber Panel (base)", "canonical": "#4a3825" },
+      "wordmark-brown": { "role": "secondary", "displayName": "Wordmark Brown", "canonical": "#5a3418" },
+      "signal-green": { "role": "status", "displayName": "Signal Green", "canonical": "#6ecf8e" },
+      "error-rose": { "role": "status", "displayName": "Error Rose", "canonical": "#e07a7a" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Identity moments only: the hero title (Archivo) and the giant footer wordmark." },
+      "headline": { "displayName": "Section Headline", "purpose": "Every section's two-line heading: grey first line, white second line." },
+      "title": { "displayName": "Title", "purpose": "Card, project and experience titles." },
+      "body": { "displayName": "Body", "purpose": "Descriptions, bullets and paragraphs." },
+      "label": { "displayName": "Label", "purpose": "Uppercase section labels and meta rows." },
+      "mono": { "displayName": "Mono", "purpose": "Numbering, terminal and config lines, tags and URLs." }
+    },
+    "shadows": [
+      { "name": "window-drop", "value": "0 30px 60px -24px rgba(0, 0, 0, 0.65)", "purpose": "Terminal and browser windows sitting on amber panels." },
+      { "name": "lit-edge", "value": "0 -14px 44px -14px rgba(212, 165, 116, 0.6)", "purpose": "Contact form panel and proof cards, paired with an amber top border." },
+      { "name": "amber-halo", "value": "inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(212, 165, 116, 0.55), 0 0 0 1px rgba(212, 165, 116, 0.45), 0 12px 40px -10px rgba(212, 165, 116, 0.5)", "purpose": "The amber-glass CTA button only." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Default easing for hovers, reveals and sliding indicators." },
+      { "name": "dur-mid", "value": "0.7s", "purpose": "Standard transition and reveal duration." },
+      { "name": "dur-slow", "value": "1.1s", "purpose": "Large reveals and entrance sequences." },
+      { "name": "stagger", "value": "0.06s–0.14s", "purpose": "Offsets between items so they arrive slightly out of step." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "560px" },
+      { "name": "md", "value": "640px" },
+      { "name": "tablet", "value": "768px" },
+      { "name": "lg", "value": "900px" },
+      { "name": "desktop", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Steel-blue pill for primary actions such as Live and Demo.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Live <svg viewBox=\"0 0 12 12\" width=\"11\" height=\"11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><path d=\"M3 9 9 3M4 3h5v5\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 16px; border: 1px solid #7da3c0; border-radius: 999px; background: #7da3c0; color: #08090b; font: 500 13px Montserrat, system-ui, sans-serif; text-decoration: none; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s; } .ds-btn-primary:hover { transform: translateY(-1px); background: #f4f5f7; border-color: #f4f5f7; } .ds-btn-primary:focus-visible { outline: 2px solid #d4a574; outline-offset: 3px; } .ds-btn-primary:active { transform: none; }"
+    },
+    {
+      "name": "Amber Glass Button",
+      "kind": "button",
+      "refersTo": "button-amber-glass",
+      "description": "The glossy CTA (Book a call, Send message). Signature lit surface.",
+      "html": "<a class=\"ds-btn-amber\" href=\"#\">Book a call <svg viewBox=\"0 0 12 12\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"><path d=\"M3 9 9 3M4 3h5v5\"/></svg></a>",
+      "css": ".ds-btn-amber { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 999px; background: linear-gradient(135deg, #2c241d 0%, #7a5832 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -1px 0 rgba(212,165,116,0.55), 0 0 0 1px rgba(212,165,116,0.45), 0 12px 40px -10px rgba(212,165,116,0.5); color: #fff7ec; font: 500 15px Montserrat, system-ui, sans-serif; text-decoration: none; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s; } .ds-btn-amber:hover { transform: translateY(-1px); filter: brightness(1.12); } .ds-btn-amber:focus-visible { outline: 2px solid #d4a574; outline-offset: 3px; } .ds-btn-amber:active { transform: none; }"
+    },
+    {
+      "name": "Segmented Tabs",
+      "kind": "nav",
+      "description": "Pill tab group with a sliding steel-blue indicator and mono counts (Projects).",
+      "html": "<div class=\"ds-tabs\"><span class=\"ds-tabs__ind\"></span><button class=\"ds-tab is-on\">Professional<sup>04</sup></button><button class=\"ds-tab\">Freelance<sup>03</sup></button><button class=\"ds-tab\">Side<sup>03</sup></button></div>",
+      "css": ".ds-tabs { position: relative; display: inline-flex; padding: 4px; border: 1px solid rgba(255,255,255,0.09); border-radius: 999px; background: rgba(255,255,255,0.03); font-family: Montserrat, system-ui, sans-serif; } .ds-tabs__ind { position: absolute; top: 4px; bottom: 4px; left: 4px; width: 128px; border-radius: 999px; background: #7da3c0; } .ds-tab { position: relative; z-index: 1; display: inline-flex; gap: 4px; padding: 9px 18px; border: 0; border-radius: 999px; background: none; color: #888d96; font: 500 13px Montserrat, system-ui, sans-serif; cursor: pointer; } .ds-tab:hover { color: #f4f5f7; } .ds-tab.is-on { color: #08090b; } .ds-tab sup { font: 9.5px ui-monospace, monospace; opacity: 0.7; } .ds-tab:focus-visible { outline: 2px solid #d4a574; outline-offset: 2px; } .ds-tab:active { opacity: 0.85; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Square tech/skill chip on dark surfaces.",
+      "html": "<span class=\"ds-chip\">Next.js</span>",
+      "css": ".ds-chip { display: inline-block; padding: 4px 9px; border: 1px solid rgba(255,255,255,0.09); color: #888d96; font: 500 12px Montserrat, system-ui, sans-serif; transition: color 0.3s, border-color 0.3s, background 0.3s; } .ds-chip:hover { color: #f4f5f7; border-color: #7da3c0; background: rgba(125,163,192,0.16); } .ds-chip:focus-visible { outline: 2px solid #d4a574; outline-offset: 2px; } .ds-chip:active { background: rgba(125,163,192,0.24); }"
+    },
+    {
+      "name": "Form Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Text input with mono numbered label, used in the contact panel.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field__label\"><i>01</i>Name</span><input class=\"ds-input\" placeholder=\"Your name\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; } .ds-field__label { font: 11.5px ui-monospace, monospace; color: #888d96; } .ds-field__label i { margin-right: 8px; font-style: normal; color: #d4a574; } .ds-input { padding: 11px 13px; border: 1px solid rgba(255,255,255,0.09); border-radius: 8px; background: rgba(255,255,255,0.03); color: #f4f5f7; font: 14.5px Montserrat, system-ui, sans-serif; outline: none; transition: border-color 0.3s, box-shadow 0.3s; } .ds-input:hover { border-color: rgba(255,255,255,0.16); } .ds-input:focus-visible, .ds-input:focus { border-color: #d4a574; box-shadow: 0 0 0 3px rgba(212,165,116,0.15); } .ds-input:active { border-color: #d4a574; }"
+    },
+    {
+      "name": "Amber Panel with Terminal",
+      "kind": "custom",
+      "refersTo": "terminal-window",
+      "description": "Signature: amber gradient panel holding a dark config window (Experience, private projects).",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-term\"><div class=\"ds-term__dots\"><i></i><i></i><i></i></div><p class=\"ds-term__title\">experience.config</p><ol class=\"ds-term__code\"><li><span>01</span>role = <b>\"Project Lead\"</b></li><li><span>02</span>company = <b>\"Neuralogic\"</b></li><li><span>03</span>status = <em>shipping</em></li></ol></div></div>",
+      "css": ".ds-panel { display: grid; place-items: center; padding: 36px 28px; background: radial-gradient(110% 60% at 72% 0%, rgba(255,238,214,0.28), transparent 62%), linear-gradient(180deg, #cfa577 0%, #a9845b 42%, #6a5035 80%, #4a3825 100%); } .ds-term { width: min(100%, 380px); padding: 14px 20px 20px; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; background: #17191d; box-shadow: 0 30px 60px -24px rgba(0,0,0,0.65); font: 12px/1.7 ui-monospace, monospace; color: #d9dbe0; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); } .ds-term:hover { transform: translateY(-2px); } .ds-term:focus-visible { outline: 2px solid #d4a574; outline-offset: 3px; } .ds-term:active { transform: none; } .ds-term__dots { display: flex; gap: 5px; } .ds-term__dots i { width: 5px; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.6); } .ds-term__title { margin: 14px 0 10px; color: #888d96; } .ds-term__code { margin: 0; padding: 0; list-style: none; } .ds-term__code span { display: inline-block; width: 28px; color: #5b6068; } .ds-term__code b { font-weight: 400; color: #d4a574; } .ds-term__code em { font-style: normal; color: #7da3c0; }"
+    },
+    {
+      "name": "Section Heading",
+      "kind": "custom",
+      "description": "The shared two-line heading: uppercase label, grey first line, white second line.",
+      "html": "<div class=\"ds-heading\"><p class=\"ds-heading__label\">About</p><h2 class=\"ds-heading__title\"><span>My Complete</span><span>Growth Approach</span></h2></div>",
+      "css": ".ds-heading__label { margin: 0 0 24px; font: 500 12px Montserrat, system-ui, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: #888d96; } .ds-heading__title { margin: 0; font: 300 clamp(2rem, 3.4vw, 2.6rem)/1.18 Montserrat, system-ui, sans-serif; letter-spacing: -0.01em; } .ds-heading__title span { display: block; color: #f4f5f7; } .ds-heading__title span:first-child { color: #888d96; } .ds-heading:hover .ds-heading__title span:first-child { color: #a6aab1; } .ds-heading:focus-visible { outline: 2px solid #d4a574; } .ds-heading:active { opacity: 1; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Workshop",
+    "overview": "A dark, warm studio after hours, where real systems get built. The room is near-black; light comes from a few amber work-lamps that fall on what matters: the call to action, the contact form, the proof of shipped work. Engineering is on display rather than hidden: terminal windows, config files, mono numbering and hairline rules show the craft behind the business outcomes.\n\nTwo accents divide the work. Steel blue is the workshop's tool color: indicators, primary pills, numbering, focus on structure. Amber is the lamp: warmth, emphasis and the few surfaces that are lit. Type is light and confident; large two-line headings pair a grey first line with a white second line, so every section opens the same way.\n\nThe workshop is never a generic \"AI startup\": no purple-to-blue gradients, no light theme, and never invented social proof. Every number, logo and project shown is real.",
+    "keyCharacteristics": [
+      "Near-black graphite surfaces with hairline white rules (9% and 5% opacity).",
+      "Steel blue for structure, amber for light and emphasis; nothing else competes.",
+      "Light-weight Montserrat headings in a grey-then-white two-line pattern; Archivo for wide display type; mono for code, numbers and metadata.",
+      "Signature surfaces: amber gradient panels holding dark terminal or browser windows.",
+      "Motion that rises and settles (ease-out), staggered so elements arrive slightly out of step, and fully disabled under reduced motion."
+    ],
+    "rules": [
+      { "name": "The Two Lamps Rule", "body": "Steel blue and amber are the only accents. Blue marks structure and action; amber marks emphasis and light. Never introduce a third hue, and never use purple or blue-to-purple gradients.", "section": "colors" },
+      { "name": "The Lit Surface Rule", "body": "Amber glow (colored shadows and lit top edges) is reserved for a few signature surfaces: the CTA button, the contact form panel and the proof cards. Ordinary cards and tiles get no glow.", "section": "colors" },
+      { "name": "The Grey-Then-White Rule", "body": "Every section heading uses the shared two-line pattern: a small uppercase label, a grey first line and a white second line. Don't invent one-off heading styles.", "section": "typography" }
+    ],
+    "dos": [
+      "Do keep the page dark: Workshop Black (#08090b) and Graphite (#101216) backgrounds.",
+      "Do use only Steel Blue (#7da3c0) and Lamp Amber (#d4a574) as accents.",
+      "Do open every section with the shared two-line heading (grey first line, white second line).",
+      "Do reserve amber glow for the CTA button, contact panel and proof cards.",
+      "Do show engineering through mono numbering, terminal and config windows, and hairline rules.",
+      "Do honor `prefers-reduced-motion` and keep every layout working right-to-left."
+    ],
+    "donts": [
+      "Don't use purple, blue-to-purple or other \"AI startup\" gradients.",
+      "Don't add a light or white theme.",
+      "Don't invent testimonials, reviews, ratings, awards or client logos; show only real work and confirmed numbers.",
+      "Don't put colored glow on ordinary cards or tiles.",
+      "Don't add a third accent color."
+    ]
+  }
+}

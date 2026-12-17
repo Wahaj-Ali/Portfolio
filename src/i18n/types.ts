@@ -153,6 +153,10 @@ export interface Dictionary {
     sending: string;
     formSuccess: string;
     formError: string;
+    errorName: string;
+    errorEmail: string;
+    errorEmailInvalid: string;
+    errorMessage: string;
   };
   notFound: {
     message: string;

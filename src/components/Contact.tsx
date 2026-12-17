@@ -55,12 +55,46 @@ const Contact: React.FC = () => {
     return () => io.disconnect();
   }, []);
 
+  type Field = "name" | "email" | "message";
+  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+
+  const validate = (data: FormData) => {
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    const next: Partial<Record<Field, string>> = {};
+    if (!name) next.name = t.contact.errorName;
+    if (!email) next.email = t.contact.errorEmail;
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = t.contact.errorEmailInvalid;
+    if (!message) next.message = t.contact.errorMessage;
+    return next;
+  };
+
+  /* Clear a field's error as soon as the visitor edits it. */
+  const clearError = (field: Field) => () =>
+    setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
+
+  const fieldProps = (field: Field) => ({
+    "aria-invalid": errors[field] ? true : undefined,
+    "aria-describedby": errors[field] ? `cta-err-${field}` : undefined,
+    onInput: clearError(field),
+  });
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setStatus("sending");
 
     const form = event.currentTarget;
     const data = new FormData(form);
+
+    const found = validate(data);
+    setErrors(found);
+    const firstInvalid = (["name", "email", "message"] as Field[]).find((f) => found[f]);
+    if (firstInvalid) {
+      form.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
+      return;
+    }
+
+    setStatus("sending");
 
     try {
       const response = await fetch(FORMSPREE_ENDPOINT, {
@@ -176,9 +210,16 @@ const Contact: React.FC = () => {
                   <input
                     name="name"
                     required
+                    autoComplete="name"
                     disabled={status === "sending"}
                     placeholder={t.contact.namePlaceholder}
+                    {...fieldProps("name")}
                   />
+                  {errors.name && (
+                    <span id="cta-err-name" className="cta-field__error">
+                      {errors.name}
+                    </span>
+                  )}
                 </label>
                 <label className="cta-field">
                   <span className="cta-field__label">
@@ -189,9 +230,17 @@ const Contact: React.FC = () => {
                     type="email"
                     name="email"
                     required
+                    autoComplete="email"
+                    inputMode="email"
                     disabled={status === "sending"}
                     placeholder={t.contact.emailPlaceholder}
+                    {...fieldProps("email")}
                   />
+                  {errors.email && (
+                    <span id="cta-err-email" className="cta-field__error">
+                      {errors.email}
+                    </span>
+                  )}
                 </label>
               </div>
               <label className="cta-field">
@@ -205,7 +254,13 @@ const Contact: React.FC = () => {
                   rows={4}
                   disabled={status === "sending"}
                   placeholder={t.contact.messagePlaceholder}
+                  {...fieldProps("message")}
                 />
+                {errors.message && (
+                  <span id="cta-err-message" className="cta-field__error">
+                    {errors.message}
+                  </span>
+                )}
               </label>
 
               <div className="cta-form__foot">

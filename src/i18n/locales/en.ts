@@ -27,12 +27,11 @@ export const en: Dictionary = {
     name: "Wahaj Ali",
     nameFirst: "Wahaj",
     nameSecond: "Ali",
-    bio: "I help agencies, startups, and businesses scale client acquisition, automate daily operations, and convert more leads into paying clients using a custom-built AI Growth Engine.",
+    bio: "I build custom AI Growth Engines for agencies, startups and growing businesses, from the funnel that wins the lead to the CRM and AI agents that close it.",
     statementLabel: "Introduction",
-    statementBefore: "I help businesses scale with an ",
+    statementBefore: "Most businesses don't need another tool. They need an ",
     statementHighlight: "AI Growth Engine",
-    statementAfter:
-      " — more clients acquired, daily ops automated, and more leads converted into paying clients.",
+    statementAfter: ": one system that wins clients, runs the follow-ups and turns more leads into revenue.",
     foldIndex: "01",
     scrollHint: "Scroll to open",
     socialLabel: "Find me online",
@@ -136,8 +135,7 @@ export const en: Dictionary = {
     lead: "With 4+ years of experience, I help agencies, startups, and businesses scale client acquisition, automate daily operations, and convert more leads into paying clients using a custom-built AI Growth Engine.",
     paragraph1:
       "Teams lose time and revenue in manual follow-ups, scattered tools, and leads that go cold. I design and ship the AI systems that fix that — so your people spend less time chasing and more time closing.",
-    paragraph2:
-      "I build the full stack growing companies need: public intake funnels, ops dashboards, webhook pipelines, custom CRMs (and third-party CRM integrations), and AI agents that call, text, and email leads — infrastructure that attributes every lead and order, and keeps converting even when a vendor blips.",
+    paragraph2: "Everything a growing company needs to win and keep clients, built as one system: intake funnels, a CRM that fits how you sell, AI agents that call, text and email your leads, and dashboards that show where every lead and order came from. It keeps converting even when one of your tools goes down.",
     whatIDo: "What I build",
     highlight: "Proof in production",
     highlightP1:
@@ -154,7 +152,7 @@ export const en: Dictionary = {
       "Funnel analytics & drop-off",
       "Abandonment recovery workflows",
       "Ops dashboards (leads, orders, ads)",
-      "Webhook-driven event pipelines",
+      "Automations that connect your tools",
     ],
     approachTop: "My Complete",
     approachBottom: "Growth Approach",
@@ -267,6 +265,10 @@ export const en: Dictionary = {
     sending: "Sending...",
     formSuccess: "Message sent — I'll get back to you soon.",
     formError: "Something went wrong. Please try again or email me directly.",
+    errorName: "Please add your name.",
+    errorEmail: "Please add your email so I can reply.",
+    errorEmailInvalid: "That email doesn't look right. Check for a typo.",
+    errorMessage: "Tell me a little about the project.",
     bookCall: "Book a call",
   },
   a11y: {

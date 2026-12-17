@@ -147,7 +147,7 @@ const TrustPanel: React.FC = () => {
           </article>
 
           <article className="ov-tcard ov-tcard--portrait" aria-hidden>
-            <Image src="/assets/bg-hero.webp" alt="" fill sizes="300px" quality={70} />
+            <Image src="/assets/projects/fully-constructed.webp" alt="" fill sizes="300px" quality={70} />
           </article>
         </div>
       </div>

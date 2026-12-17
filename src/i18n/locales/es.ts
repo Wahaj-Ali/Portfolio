@@ -27,12 +27,11 @@ export const es: Dictionary = {
     name: "Wahaj Ali",
     nameFirst: "Wahaj",
     nameSecond: "Ali",
-    bio: "Ayudo a agencias, startups y empresas a escalar la adquisición de clientes, automatizar operaciones diarias y convertir más leads en clientes de pago con un AI Growth Engine a medida.",
+    bio: "Construyo AI Growth Engines a medida para agencias, startups y negocios en crecimiento, desde el funnel que capta al cliente hasta el CRM y los agentes de IA que cierran la venta.",
     statementLabel: "Introducción",
-    statementBefore: "Ayudo a los negocios a escalar con un ",
+    statementBefore: "La mayoría de los negocios no necesitan otra herramienta. Necesitan un ",
     statementHighlight: "AI Growth Engine",
-    statementAfter:
-      " — más clientes adquiridos, operaciones diarias automatizadas y más leads convertidos en clientes de pago.",
+    statementAfter: ": un solo sistema que consigue clientes, hace los seguimientos y convierte más leads en ingresos.",
     foldIndex: "01",
     scrollHint: "Desplázate para abrir",
     socialLabel: "Encuéntrame en línea",
@@ -136,8 +135,7 @@ export const es: Dictionary = {
     lead: "Con más de 4 años de experiencia, ayudo a agencias, startups y empresas a escalar la adquisición de clientes, automatizar operaciones diarias y convertir más leads en clientes de pago con un AI Growth Engine a medida.",
     paragraph1:
       "Los equipos pierden tiempo e ingresos en seguimientos manuales, herramientas dispersas y leads que se enfrían. Diseño y entrego los sistemas de IA que lo resuelven — para que tu gente persiga menos y cierre más.",
-    paragraph2:
-      "Construyo el stack completo que necesitan las empresas en crecimiento: funnels de intake públicos, dashboards ops, pipelines de webhooks, CRMs a medida (e integraciones con CRMs de terceros) y agentes de IA que llaman, envían SMS y emails a leads — cada lead y pedido atribuido, y la conversión sigue aunque un vendor falle.",
+    paragraph2: "Todo lo que una empresa en crecimiento necesita para ganar y retener clientes, construido como un solo sistema: funnels de captación, un CRM adaptado a tu forma de vender, agentes de IA que llaman, escriben y envían emails a tus leads, y paneles que muestran de dónde viene cada lead y cada pedido. Sigue convirtiendo incluso cuando una de tus herramientas falla.",
     whatIDo: "Qué construyo",
     highlight: "Prueba en producción",
     highlightP1:
@@ -154,7 +152,7 @@ export const es: Dictionary = {
       "Analítica de funnel y drop-off",
       "Flujos de recuperación de abandono",
       "Dashboards ops (leads, pedidos, ads)",
-      "Pipelines de eventos por webhooks",
+      "Automatizaciones que conectan tus herramientas",
     ],
     approachTop: "Mi enfoque",
     approachBottom: "integral de crecimiento",
@@ -268,6 +266,10 @@ export const es: Dictionary = {
     sending: "Enviando...",
     formSuccess: "Mensaje enviado — te responderé pronto.",
     formError: "Algo salió mal. Inténtalo de nuevo o escríbeme por correo.",
+    errorName: "Añade tu nombre.",
+    errorEmail: "Añade tu email para que pueda responderte.",
+    errorEmailInvalid: "Ese email no parece correcto. Revisa si hay un error.",
+    errorMessage: "Cuéntame un poco sobre el proyecto.",
     bookCall: "Reservar llamada",
   },
   a11y: {

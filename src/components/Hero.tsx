@@ -4,18 +4,20 @@ import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger, registerGsap, prefersReducedMotion } from "@/lib/animations";
 import { useTranslation } from "@/i18n/useTranslation";
 import { NAV_BAR_HEIGHT, RESUME_PATH, getCalendlyUrl } from "@/lib/site";
+import { professionalProjectsBase } from "@/data/portfolioBase";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { countUp } from "@/components/heroCounters";
 
 const EST_YEAR = 2022;
+const CILA_DEMO = professionalProjectsBase.find((p) => p.uniqueId === "cilaAi")?.demo;
 
-/* Real employers & clients — glyphs are simple decorative marks, not logos. */
+/* Real employers — glyphs are simple decorative marks, not logos. Kept to four so the names
+   stay readable at the hero's minimum text size (freelance clients appear in the wordmark row). */
 const PARTNERS: { name: string; glyph: "circle" | "square" | "tri" | "diamond" | "half" | "plus" }[] = [
   { name: "Neuralogic", glyph: "circle" },
   { name: "SQA Agency", glyph: "square" },
   { name: "Seven Koncepts", glyph: "tri" },
   { name: "Apex Games", glyph: "diamond" },
-  { name: "Instantly Scaled", glyph: "half" },
-  { name: "Fully Constructed", glyph: "plus" },
 ];
 
 const CLIENT_WORDMARKS = ["Fully Constructed", "Instantly Insured", "Instantly Scaled"];
@@ -202,6 +204,7 @@ const Hero: React.FC = () => {
                   </a>
                 ))}
               </div>
+              <LanguageSwitcher compact className="ov-lang" />
             </nav>
 
             <p className="ov-date" data-rise>
@@ -209,14 +212,14 @@ const Hero: React.FC = () => {
               <span>{today ? `${today.date}` : t.contact.timezone}</span>
             </p>
 
-            <a className="ov-btn ov-contact" href="#contact" onClick={go("contact")} data-rise>
+            <a className="ov-btn ov-btn--ghost ov-contact" href="#contact" onClick={go("contact")} data-rise>
               <span className="ov-contact__label">{t.nav.contact}</span>
               <Arrow className="ov-btn__arrow" />
             </a>
           </div>
 
           <h1 className="ov-title">
-            <span className="ov-sr">{t.hero.name} — </span>
+            <span className="ov-sr">{t.hero.name}</span>
             <span className="ov-title__line" aria-hidden>
               <span className="ov-title__mask">
                 <span>{t.hero.nameFirst}</span>
@@ -230,18 +233,26 @@ const Hero: React.FC = () => {
                 <span>{t.hero.nameSecond}</span>
               </span>
             </span>
-            <span className="ov-sr">{t.hero.role}</span>
           </h1>
 
           <div className="ov-about" data-rise>
-            <p className="ov-label">
-              <i className="ov-dot" aria-hidden /> ({t.hero.statementLabel})
+            <p className="ov-role">
+              <i className="ov-dot" aria-hidden />
+              {t.hero.role}
             </p>
             <p className="ov-about__copy">{t.hero.bio}</p>
-            <a className="ov-btn ov-about__cta" {...bookCall}>
-              {t.contact.bookCall}
-              <Arrow className="ov-btn__arrow" />
-            </a>
+            <div className="ov-about__actions">
+              <a className="ov-btn ov-btn--amber ov-about__cta" {...bookCall}>
+                {t.contact.bookCall}
+                <Arrow className="ov-btn__arrow" />
+              </a>
+              <a className="ov-btn ov-btn--ghost ov-about__cta" href={RESUME_PATH} download>
+                {t.nav.resume}
+                <svg className="ov-btn__arrow" viewBox="0 0 12 12" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.4">
+                  <path d="M6 2v7M3 6.5 6 9.5l3-3M2.5 11h7" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           <div className="ov-figure">
@@ -302,17 +313,12 @@ const Hero: React.FC = () => {
                   </li>
                 ))}
               </ul>
-              <a className="ov-card__bar" href={RESUME_PATH} download>
-                {t.hero.downloadResume}
-                <Arrow className="ov-btn__arrow" />
-              </a>
             </div>
 
             <div className="ov-card ov-card--photo">
               <Image src="/assets/projects/instantly-scaled.webp" alt="" fill sizes="180px" quality={70} />
               <p className="ov-card__feed">
                 <span>{t.heroPanel.feed}</span>
-                <span>· 10</span>
               </p>
               <p className="ov-card__corner">
                 <Stat className="ov-card__num" value={yearsStat?.value ?? "4+"} />
@@ -335,7 +341,13 @@ const Hero: React.FC = () => {
               <span className="ov-out__title">{t.projects.items.cilaAi?.title ?? "Cila AI"}</span>
               <span className="ov-out__tag">[{t.projects.demo}]</span>
             </p>
-            <a className="ov-out__card" href="#projects-sec" onClick={go("projects-sec")} aria-label={t.hero.viewWork}>
+            <a
+              className="ov-out__card"
+              {...(CILA_DEMO
+                ? { href: CILA_DEMO, target: "_blank", rel: "noopener noreferrer" }
+                : { href: "#projects-sec", onClick: go("projects-sec") })}
+              aria-label={`${t.projects.items.cilaAi?.title ?? "Cila AI"} — ${t.projects.demo}`}
+            >
               <span className="ov-out__img">
                 <Image src="/assets/projects/cilaai.webp" alt="" fill sizes="280px" quality={70} />
               </span>
