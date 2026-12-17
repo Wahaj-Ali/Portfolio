@@ -4,88 +4,124 @@ import { gsap, registerGsap } from "@/lib/animations";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useTranslation } from "@/i18n/useTranslation";
 import { NAV_BAR_HEIGHT, RESUME_PATH } from "@/lib/site";
+import { lockScroll, smoothScrollTo } from "@/lib/smoothScroll";
 
-const SECTION_IDS = ["projects-sec", "about", "experience", "contact"] as const;
+/* Sections the nav tracks; only the first four have a pill link (Contact is its own button). */
+const SECTION_IDS = ["headline-sec", "projects-sec", "about", "experience", "skills", "contact"] as const;
+const SCROLL_THRESHOLD = 48;
 
+/**
+ * Floating navbar. At the top it is the hero's rounded links pill plus a rounded Contact button.
+ * Once the page scrolls, the pill's glass background stretches into one full rounded bar, the name
+ * slides in at the start and a Resume button opens at the end (CSS transitions; instant under
+ * reduced motion). Below 768px it is name + Menu, opening the full-screen menu.
+ */
 const Navbar: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const links = useMemo(
     () => [
+      { label: t.heroPanel.home, id: "headline-sec" },
       { label: t.nav.work, id: "projects-sec" },
       { label: t.nav.about, id: "about" },
       { label: t.nav.journey, id: "experience" },
-      { label: t.nav.contact, id: "contact" },
     ],
-    [t.nav.about, t.nav.contact, t.nav.journey, t.nav.work]
+    [t.heroPanel.home, t.nav.about, t.nav.journey, t.nav.work]
   );
 
   const [open, setOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>("projects-sec");
+  const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState<string>("headline-sec");
+  const [indicator, setIndicator] = useState<{ left: number; width: number; id: string } | null>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const linksRef = useRef<HTMLElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    const visible = new Map<string, number>();
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            visible.set(entry.target.id, entry.intersectionRatio);
-          } else {
-            visible.delete(entry.target.id);
-          }
-        });
-
-        if (visible.size === 0) return;
-
-        const next = Array.from(visible.entries()).sort((a, b) => b[1] - a[1])[0]?.[0];
-        if (next) setActiveId(next);
-      },
-      { rootMargin: "-35% 0px -45% 0px", threshold: [0, 0.15, 0.35, 0.55] }
-    );
-
-    SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  /* Hide while the hero (which carries its own nav pill) is on screen. */
-  const [overHero, setOverHero] = useState(true);
+  /* Expanded once the page leaves the very top. */
   useEffect(() => {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const hero = document.querySelector(".ov-hero");
-      setOverHero(!!hero && hero.getBoundingClientRect().bottom > NAV_BAR_HEIGHT);
+      setScrolled(window.scrollY > SCROLL_THRESHOLD);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
+
+  /* Scrollspy: which section is in the reading zone. */
+  useEffect(() => {
+    const visible = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.set(entry.target.id, entry.intersectionRatio);
+          else visible.delete(entry.target.id);
+        });
+        const next = Array.from(visible.entries()).sort((a, b) => b[1] - a[1])[0]?.[0];
+        if (next) setActiveId(next);
+      },
+      { rootMargin: "-35% 0px -45% 0px", threshold: [0, 0.15, 0.35, 0.55] }
+    );
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  /* The glass background starts exactly the pill's width; publish it for the CSS transition. */
+  useEffect(() => {
+    const pill = pillRef.current;
+    const bar = barRef.current;
+    if (!pill || !bar) return;
+    const publish = () => bar.style.setProperty("--pill-w", `${pill.offsetWidth}px`);
+    publish();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(publish) : null;
+    ro?.observe(pill);
+    document.fonts?.ready.then(publish);
+    return () => ro?.disconnect();
+  }, [locale]);
+
+  /* Sliding indicator: follows hover/focus, otherwise rests on the active section's link. */
+  const moveIndicator = useCallback((el: HTMLElement | null) => {
+    if (!el) {
+      setIndicator(null);
+      return;
+    }
+    setIndicator({ left: el.offsetLeft, width: el.offsetWidth, id: el.dataset.id ?? "" });
+  }, []);
+  const resetIndicator = useCallback(() => {
+    moveIndicator(pillRef.current?.querySelector<HTMLElement>(`[data-id="${activeId}"]`) ?? null);
+  }, [activeId, moveIndicator]);
+
+  useEffect(() => {
+    resetIndicator();
+    window.addEventListener("resize", resetIndicator);
+    document.fonts?.ready.then(resetIndicator);
+    return () => window.removeEventListener("resize", resetIndicator);
+  }, [resetIndicator, locale]);
 
   useEffect(() => {
     const root = document.documentElement;
     if (open) {
       root.style.overflow = "hidden";
       root.dataset.menuOpen = "true";
+      lockScroll(true);
     } else {
       root.style.overflow = "";
       delete root.dataset.menuOpen;
+      lockScroll(false);
     }
     return () => {
+      lockScroll(false);
       root.style.overflow = "";
       delete root.dataset.menuOpen;
     };
@@ -185,10 +221,7 @@ const Navbar: React.FC = () => {
     (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
       e.preventDefault();
       const scrollToTarget = () => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const top = el.getBoundingClientRect().top + window.scrollY - NAV_BAR_HEIGHT;
-        window.scrollTo({ top, behavior: "smooth" });
+        smoothScrollTo(id);
       };
 
       if (open) {
@@ -201,56 +234,77 @@ const Navbar: React.FC = () => {
     [open]
   );
 
-  const linkClass = (id: string) =>
-    `site-nav__link${activeId === id ? " site-nav__link--active nav-link-active" : ""}`;
-
   return (
     <>
-      <header className={`site-nav${overHero && !open ? " site-nav--hidden" : ""}`}>
-        <div className="site-nav__inner">
-          <a
-            href="#headline-sec"
-            onClick={(e) => go(e, "headline-sec")}
-            className="site-nav__wordmark"
-          >
-            {t.hero.nameFirst} {t.hero.nameSecond}
-            <span className="site-nav__wordmark-dot">.</span>
-          </a>
+      <header className={`nv${scrolled || open ? " is-scrolled" : ""}`}>
+        <div ref={barRef} className="nv-bar">
+          <span className="nv-bg" aria-hidden />
 
-          <div className="site-nav__desktop">
-            <nav className="site-nav__links" aria-label="Primary">
-              {links.map((link) => (
-                <a
-                  key={link.id}
-                  href={`#${link.id}`}
-                  onClick={(e) => go(e, link.id)}
-                  className={linkClass(link.id)}
-                  aria-current={activeId === link.id ? "true" : undefined}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-            <LanguageSwitcher compact className="site-nav__lang" />
-            <a href={RESUME_PATH} download className="site-nav__pill">
+          <div className="nv-slot nv-slot--brand">
+            <a href="#headline-sec" onClick={(e) => go(e, "headline-sec")} className="nv-brand" tabIndex={scrolled ? 0 : -1}>
+              <svg viewBox="0 0 28 24" className="nv-brand__mark" aria-hidden>
+                <path d="M0 24 11 3l6 11-5.5 10Z" fill="var(--accent)" />
+                <path d="M14 24 21 11l7 13Z" fill="var(--accent-amber)" />
+              </svg>
+              {t.hero.name}
+            </a>
+          </div>
+
+          <nav ref={pillRef} className="nv-pill" aria-label="Primary" onMouseLeave={resetIndicator}>
+            <span
+              className="nv-pill__ind"
+              aria-hidden
+              style={
+                indicator
+                  ? { transform: `translateX(${indicator.left}px)`, width: indicator.width, opacity: 1 }
+                  : { opacity: 0 }
+              }
+            />
+            {links.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={(e) => go(e, link.id)}
+                onMouseEnter={(e) => moveIndicator(e.currentTarget)}
+                onFocus={(e) => moveIndicator(e.currentTarget)}
+                onBlur={resetIndicator}
+                data-id={link.id}
+                className={indicator?.id === link.id ? "is-on" : undefined}
+                aria-current={activeId === link.id ? "true" : undefined}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <LanguageSwitcher compact className="hx-lang nv-lang" />
+
+          <span className="nv-spacer" aria-hidden />
+
+          <div className="nv-slot nv-slot--resume">
+            <a href={RESUME_PATH} download className="hx-btn hx-btn--ghost hx-btn--sm" tabIndex={scrolled ? 0 : -1}>
               {t.nav.resume}
             </a>
           </div>
 
-          <div className="site-nav__mobile">
-            <LanguageSwitcher compact />
-            <button
-              ref={btnRef}
-              type="button"
-              className="site-nav__menu-btn"
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-              onClick={() => setOpen((v) => !v)}
-            >
-              {open ? t.nav.close : t.nav.menu}
-            </button>
-          </div>
+          <a href="#contact" onClick={(e) => go(e, "contact")} className="hx-btn hx-btn--ghost hx-btn--sm nv-contact">
+            {t.nav.contact}
+            <svg viewBox="0 0 12 12" className="hx-btn__icon" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.4">
+              <path d="M3 9 9 3M4 3h5v5" />
+            </svg>
+          </a>
+
+          <button
+            ref={btnRef}
+            type="button"
+            className="hx-btn hx-btn--ghost hx-btn--sm nv-menu-btn"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? t.nav.close : t.nav.menu}
+          </button>
         </div>
       </header>
 
@@ -258,6 +312,7 @@ const Navbar: React.FC = () => {
         ref={menuRef}
         id="mobile-menu"
         role="dialog"
+        data-lenis-prevent
         aria-modal="true"
         aria-label={t.nav.menu}
         className="fixed inset-0 z-[100] md:hidden bg-[var(--bg)] invisible opacity-0"
@@ -277,7 +332,7 @@ const Navbar: React.FC = () => {
           style={{ paddingInline: "var(--gutter)", paddingTop: `${NAV_BAR_HEIGHT + 16}px`, paddingBottom: "3rem" }}
           aria-label="Mobile"
         >
-          {links.map((link, i) => (
+          {[...links, { label: t.nav.contact, id: "contact" }].map((link, i) => (
             <a
               key={link.id}
               href={`#${link.id}`}
@@ -296,11 +351,7 @@ const Navbar: React.FC = () => {
             </a>
           ))}
 
-          <a
-            href={RESUME_PATH}
-            download
-            className="site-nav__pill w-fit mt-4"
-          >
+          <a href={RESUME_PATH} download className="hx-btn hx-btn--ghost hx-btn--sm w-fit mt-4">
             {t.nav.resume}
           </a>
 

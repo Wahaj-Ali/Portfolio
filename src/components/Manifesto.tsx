@@ -59,7 +59,9 @@ const Manifesto: React.FC = () => {
       <p className="ov-statement__text">
         {words.map(({ w, hl }, i) => (
           <React.Fragment key={i}>
-            <span className={`ov-word${hl ? " ov-word--hl" : ""}`}>{w}</span>{" "}
+            <span className={`ov-word${hl ? " ov-word--hl" : ""}`}>{w}</span>
+            {/* No space before a token that starts with punctuation ("Engine" + ":"). */}
+            {words[i + 1] && /^[:;,.!?،؛]/.test(words[i + 1].w) ? null : " "}
           </React.Fragment>
         ))}
       </p>

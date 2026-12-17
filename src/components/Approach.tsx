@@ -4,7 +4,7 @@ import { useGSAP } from "@gsap/react";
 import { CustomEase } from "gsap/CustomEase";
 import { gsap, registerGsap, prefersReducedMotion } from "@/lib/animations";
 import { useTranslation } from "@/i18n/useTranslation";
-import { NAV_BAR_HEIGHT } from "@/lib/site";
+import { smoothScrollTo } from "@/lib/smoothScroll";
 import SectionHeading from "@/components/SectionHeading";
 
 /* Glitch blocks around the portrait: x%, y%, width px, height px. */
@@ -69,9 +69,7 @@ const Approach: React.FC = () => {
 
   const toContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    const el = document.getElementById("contact");
-    if (!el) return;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - NAV_BAR_HEIGHT, behavior: "smooth" });
+    smoothScrollTo("contact");
   };
 
 
@@ -177,7 +175,12 @@ const Approach: React.FC = () => {
                   <li
                     key={deg}
                     className="absolute"
-                    style={{ left: `${pos.x}%`, top: `${pos.y}%`, transform: "translate(-50%, -50%)" }}
+                    style={{
+                      left: `${pos.x}%`,
+                      top: `${pos.y}%`,
+                      /* Anchor shifts toward the circle as labels near an edge, so they never clip. */
+                      transform: `translate(${(-50 - 30 * Math.cos((deg * Math.PI) / 180)).toFixed(1)}%, -50%)`,
+                    }}
                   >
                     <span
                       data-ap="label"

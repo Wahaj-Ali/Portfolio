@@ -1,20 +1,8 @@
 import React, { useRef } from "react";
-import Image from "next/image";
 import { useGSAP } from "@gsap/react";
-import { gsap, ScrollTrigger, registerGsap, prefersReducedMotion } from "@/lib/animations";
+import { ScrollTrigger, registerGsap, prefersReducedMotion } from "@/lib/animations";
 import { useTranslation } from "@/i18n/useTranslation";
 import { countUp } from "@/components/heroCounters";
-
-const THUMBS = [
-  "cilaai",
-  "instantly-scaled",
-  "instantly-insured",
-  "fully-constructed",
-  "homely-mockup",
-  "everypenny",
-  "metrics-mockup",
-  "tvhub-mockup",
-];
 
 const EST_YEAR = 2022;
 
@@ -63,9 +51,7 @@ const TrustPanel: React.FC = () => {
       if (prefersReducedMotion()) return;
 
       const counters = Array.from(root.querySelectorAll<HTMLElement>("[data-count]"));
-      const thumbs = root.querySelectorAll(".ov-thumbs li");
       counters.forEach((el) => (el.textContent = `0${el.dataset.suffix ?? ""}`));
-      gsap.set(thumbs, { scale: 0.4, opacity: 0 });
 
       const st = ScrollTrigger.create({
         trigger: root.querySelector(".ov-trust__panel"),
@@ -73,7 +59,6 @@ const TrustPanel: React.FC = () => {
         once: true,
         onEnter: () => {
           counters.forEach((el) => countUp(el, 1.4));
-          gsap.to(thumbs, { scale: 1, opacity: 1, duration: 0.7, stagger: 0.06, ease: "back.out(1.8)" });
         },
       });
       return () => st.kill();
@@ -108,13 +93,6 @@ const TrustPanel: React.FC = () => {
 
         <div className="ov-trust__cards">
           <article className="ov-tcard ov-tcard--light">
-            <ul className="ov-thumbs" aria-hidden>
-              {THUMBS.map((name) => (
-                <li key={name}>
-                  <Image src={`/assets/projects/${name}.webp`} alt="" fill sizes="64px" quality={60} />
-                </li>
-              ))}
-            </ul>
             <p className="ov-tcard__num">
               {appsParsed ? (
                 <span data-count={appsParsed.n} data-suffix={appsParsed.suffix}>
@@ -138,17 +116,14 @@ const TrustPanel: React.FC = () => {
               <Laurel />
               <span className="ov-laurel__text">
                 <b>{t.heroPanel.badge}</b>
-                <small>
-                  {t.heroPanel.est} {EST_YEAR}
-                </small>
               </span>
             </div>
+            <p className="ov-laurel__est">
+              {t.heroPanel.est} {EST_YEAR}
+            </p>
             <p className="ov-tcard__note">{t.hero.availability}</p>
           </article>
 
-          <article className="ov-tcard ov-tcard--portrait" aria-hidden>
-            <Image src="/assets/bg-hero.webp" alt="" fill sizes="300px" quality={70} />
-          </article>
         </div>
       </div>
     </section>

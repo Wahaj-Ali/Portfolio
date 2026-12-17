@@ -94,7 +94,7 @@ const Journey: React.FC = () => {
       /* Hold the finished stack briefly; shorten the hold by however much of the last card is still
          below the fold, so there's no dead scrolling before its remaining text appears. */
       const overflow = Math.max(0, bottom - vh);
-      stack.style.setProperty("--hold", `${Math.max(120, vh * 0.45 - overflow)}px`);
+      stack.style.setProperty("--hold", `${Math.max(120, vh * 0.25 - overflow)}px`);
     };
 
     const schedule = () => {

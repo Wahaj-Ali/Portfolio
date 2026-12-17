@@ -27,12 +27,11 @@ export const ur: Dictionary = {
     name: "وہاج علی",
     nameFirst: "وہاج",
     nameSecond: "علی",
-    bio: "میں agencies، startups، اور businesses کی مدد کرتا ہوں client acquisition بڑھانے، daily operations automate کرنے، اور custom AI Growth Engine سے زیادہ leads کو paying clients میں بدلنے میں۔",
+    bio: "ایجنسیوں، اسٹارٹ اپس اور بڑھتے ہوئے کاروباروں کے لیے، اُس فنل سے جو لیڈ لاتا ہے اُس CRM اور AI ایجنٹس تک جو ڈیل مکمل کرتے ہیں۔",
     statementLabel: "تعارف",
-    statementBefore: "میں businesses کو ",
+    statementBefore: "زیادہ تر کاروباروں کو ایک اور ٹول کی ضرورت نہیں۔ انہیں ایک ",
     statementHighlight: "AI Growth Engine",
-    statementAfter:
-      " سے scale کرتا ہوں — زیادہ clients، automated ops، اور زیادہ leads جو paying clients بنتے ہیں۔",
+    statementAfter: " کی ضرورت ہے: ایک ایسا نظام جو کلائنٹس لاتا ہے، فالو اپس سنبھالتا ہے اور زیادہ لیڈز کو آمدنی میں بدلتا ہے۔",
     foldIndex: "01",
     scrollHint: "کھولنے کے لیے سکرول کریں",
     socialLabel: "آن لائن رابطہ",
@@ -51,6 +50,9 @@ export const ur: Dictionary = {
     imageAlt: "وہاج علی",
   },
   heroPanel: {
+    headlineTop: "میں AI Growth",
+    headlineBottom: "Engines بناتا ہوں۔",
+    workedWith: "جن کے ساتھ کام کیا",
     home: "ہوم",
     est: "آغاز",
     scrollDown: "نیچے اسکرول کریں",
@@ -136,16 +138,12 @@ export const ur: Dictionary = {
     lead: "4+ سال کے تجربے کے ساتھ، میں agencies، startups، اور businesses کی مدد کرتا ہوں client acquisition بڑھانے، daily operations automate کرنے، اور custom AI Growth Engine سے زیادہ leads کو paying clients میں بدلنے میں۔",
     paragraph1:
       "Teams کا وقت اور revenue manual follow-ups، بکھرے ہوئے tools، اور cold leads میں ضائع ہوتا ہے۔ میں وہ AI systems ڈیزائن اور ship کرتا ہوں جو یہ مسئلہ حل کریں — تاکہ آپ کی ٹیم chase کم کرے اور close زیادہ کرے۔",
-    paragraph2:
-      "میں وہ full stack بناتا ہوں جو growing companies کو چاہیے: public intake funnels، ops dashboards، webhook pipelines، custom CRMs (اور third-party CRM integrations)، اور AI agents جو leads کو call، text، اور email کرتے ہیں — ہر lead اور order attribute ہو، اور vendor blip پر بھی conversion چلتی رہے۔",
+    paragraph2: "ایک بڑھتی ہوئی کمپنی کو کلائنٹس حاصل کرنے اور برقرار رکھنے کے لیے جو کچھ چاہیے، ایک ہی نظام کے طور پر: انٹیک فنلز، آپ کے فروخت کے طریقے کے مطابق CRM، AI ایجنٹس جو آپ کی لیڈز کو کال، میسج اور ای میل کرتے ہیں، اور ڈیش بورڈز جو دکھاتے ہیں کہ ہر لیڈ اور آرڈر کہاں سے آیا۔ یہ تب بھی کام کرتا رہتا ہے جب آپ کا کوئی ٹول بند ہو جائے۔",
     whatIDo: "میں کیا بناتا ہوں",
     highlight: "Production میں ثبوت",
-    highlightP1:
-      "CMS-driven multi-step funnels جو quiz اور checkout traffic کو attributable leads اور orders میں بدلتے ہیں۔",
-    highlightP2:
-      "Custom CRMs اور ops dashboards — leads، funnel drop-off، abandonment recovery، ads، اور live contact timelines۔",
-    highlightP3:
-      "Webhook-driven backends جو GHL جیسے tools sync کرتے ہیں — یا آپ کے لیے بنایا گیا custom CRM چلاتے ہیں — calls، SMS، اور email outreach کے AI agents کے ساتھ، Postgres کو source of truth رکھتے ہوئے۔",
+    highlightP1: "ملٹی اسٹیپ فنلز جو کوئز اور چیک آؤٹ کے وزیٹرز کو لیڈز اور آرڈرز میں بدلتے ہیں، اور ہر ایک کو اُس اشتہار یا صفحے تک ٹریس کرتے ہیں جہاں سے وہ آیا۔",
+    highlightP2: "کسٹم CRMs اور ڈیش بورڈز جو ہر لیڈ، لوگ کہاں رُکتے ہیں، کیا واپس حاصل ہوا اور ہر اشتہار کی کارکردگی، سب ایک لائیو ویو میں دکھاتے ہیں۔",
+    highlightP3: "ایسے سسٹمز جو آپ کے ٹولز کو ہم آہنگ رکھتے ہیں، چاہے وہ GoHighLevel ہو یا میرا بنایا ہوا CRM، ساتھ میں AI ایجنٹس جو لیڈز کو کال، میسج اور ای میل کرتے ہیں، سب ایک قابلِ اعتماد ڈیٹابیس سے۔",
     focusAreas: [
       "Multi-step acquisition funnels",
       "Custom CRM builds",
@@ -154,7 +152,7 @@ export const ur: Dictionary = {
       "Funnel analytics اور drop-off",
       "Abandonment recovery workflows",
       "Ops dashboards (leads, orders, ads)",
-      "Webhook-driven event pipelines",
+      "آپ کے ٹولز کو جوڑنے والی آٹومیشنز",
     ],
     approachTop: "میرا مکمل",
     approachBottom: "گروتھ اپروچ",
@@ -268,6 +266,10 @@ export const ur: Dictionary = {
     sending: "بھیج رہے ہیں...",
     formSuccess: "پیغام بھیج دیا — جلد جواب دوں گا۔",
     formError: "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں یا براہ راست ای میل کریں۔",
+    errorName: "براہِ کرم اپنا نام لکھیں۔",
+    errorEmail: "براہِ کرم اپنی ای میل لکھیں تاکہ میں جواب دے سکوں۔",
+    errorEmailInvalid: "یہ ای میل درست نہیں لگتی۔ ٹائپنگ کی غلطی چیک کریں۔",
+    errorMessage: "پروجیکٹ کے بارے میں تھوڑا سا بتائیں۔",
     bookCall: "کال بک کریں",
   },
   a11y: {
