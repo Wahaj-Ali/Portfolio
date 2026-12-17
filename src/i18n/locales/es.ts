@@ -50,6 +50,9 @@ export const es: Dictionary = {
     imageAlt: "Wahaj Ali",
   },
   heroPanel: {
+    headlineTop: "Construyo AI",
+    headlineBottom: "Growth Engines.",
+    workedWith: "He trabajado con",
     home: "Inicio",
     est: "Desde",
     scrollDown: "Desliza",

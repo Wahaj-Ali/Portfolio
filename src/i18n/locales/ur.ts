@@ -50,6 +50,9 @@ export const ur: Dictionary = {
     imageAlt: "وہاج علی",
   },
   heroPanel: {
+    headlineTop: "میں AI Growth",
+    headlineBottom: "Engines بناتا ہوں۔",
+    workedWith: "جن کے ساتھ کام کیا",
     home: "ہوم",
     est: "آغاز",
     scrollDown: "نیچے اسکرول کریں",

@@ -60,7 +60,7 @@ const Navbar: React.FC = () => {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const hero = document.querySelector(".ov-hero");
+      const hero = document.getElementById("headline-sec");
       setOverHero(!!hero && hero.getBoundingClientRect().bottom > NAV_BAR_HEIGHT);
     };
     const onScroll = () => {

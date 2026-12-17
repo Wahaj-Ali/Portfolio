@@ -50,6 +50,9 @@ export const ar: Dictionary = {
     imageAlt: "وهاج علي",
   },
   heroPanel: {
+    headlineTop: "أبني محركات نمو",
+    headlineBottom: "بالذكاء الاصطناعي.",
+    workedWith: "عملتُ مع",
     home: "الرئيسية",
     est: "منذ",
     scrollDown: "مرّر للأسفل",
